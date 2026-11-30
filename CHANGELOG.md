@@ -1,5 +1,22 @@
 ## [Unreleased]
 
+## [0.2.11] - 2026-11-30
+
+### Added
+
+- Content with media: `defineContentWithMediaBlock`, `WysiwygRenderer::ContentWithMedia`, default partial, nested WYSIWYG list toolbar, generator `kubik:wysiwyg_content_with_media`, and `KubikWysiwyg.configure` `content_with_media` hash.
+- `Kubik::Wysiwyg::FormattedContentStyles` and `config.paragraph_styles` API.
+
+### Changed
+
+- Host record-list admin fork merged into gem Sprockets asset `kubik_wysiwyg/record_listing_block.js`.
+
+### Package
+
+- **No `@kubik-cms/wysiwyg` npm bump** for this release (record list / content-with-media admin blocks ship as gem Sprockets assets). Publish **@kubik-cms/wysiwyg@0.1.30** separately when `package/src` changes from the prior npm release are ready to go out.
+
+## [0.2.10] - 2026-11-06
+
 ### Added
 
 - Expandable navigable-link and links-repeater field templates, admin drag/inline-link JS, and Dart Sass `admin_sass_entry`.
@@ -9,8 +26,6 @@
 ### Package
 
 - Bump `@kubik-cms/wysiwyg` to **0.1.30**.
-
-## [0.2.10] - 2026-11-06
 
 ### Added
 

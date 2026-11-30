@@ -27,9 +27,9 @@
     "@editorjs/underline": "^1.0.0",
     "@hotwired/stimulus": "^3.0.1",
     "@hotwired/turbo": "^7.1.0",
-    "@kubik-cms/interface_elements": "^0.1.6",
+    "@kubik-cms/interface_elements": "^0.1.19",
     "@kubik-cms/kubik_interface_elements": "^0.1.0",
-    "@kubik-cms/media_library": "^0.1.9",
+    "@kubik-cms/media_library": "^0.1.14",
     "editorjs-hyperlink": "^1.0.6",
     "stimulus-reveal-controller": "^4.0.0"
   }
