@@ -1,0 +1,4 @@
+import ContentWithMediaWidget from 'admin/wysiwyg_widgets/content_with_media_widget';
+
+// Merge into wysiwyg_tools.js blockTools export:
+// content_with_media: ContentWithMediaWidget,

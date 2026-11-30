@@ -32,11 +32,12 @@ function defaultRecordItemFields(model, adminSearchPath) {
   ];
 }
 
-/** Content tab: title + title heading level (paired), intro, link fields. */
+/** Content tab: title + title heading level (paired), intro, link fields, optional extras. */
 export function recordListContentTab({
   titleHeadingLevels,
   defaultTitleHeadingLevel = 'h2',
   contentLinks = 'default',
+  contentTabExtraFields = [],
 } = {}) {
   const introAndLinks = presets.contentTab([], { links: contentLinks }).fields.filter(
     (field) => field.name !== 'title',
@@ -52,8 +53,36 @@ export function recordListContentTab({
   return {
     name: 'content',
     label: 'Content',
-    fields: [...titleHeadingLevelFields, ...introAndLinks],
+    fields: [...titleHeadingLevelFields, ...introAndLinks, ...contentTabExtraFields],
   };
+}
+
+function recordListSettingsTab({
+  layouts = [],
+  extras = [],
+  layoutDefault,
+  layoutIncludeBlank,
+} = {}) {
+  const fields = [];
+
+  if (layouts.length > 0) {
+    fields.push({
+      name: 'layout',
+      label: 'Layout',
+      type: 'select',
+      options: layouts,
+      ...(layoutDefault != null ? { default: layoutDefault } : {}),
+      ...(layoutIncludeBlank === false ? { include_blank: false } : {}),
+    });
+  }
+
+  fields.push(
+    { name: 'additional_classes', type: 'text', label: 'Additional classes' },
+    { name: 'element_id', type: 'text', label: 'Element ID' },
+    ...extras,
+  );
+
+  return { name: 'settings', label: 'Settings', fields };
 }
 
 /**
@@ -77,9 +106,15 @@ export default function defineAppRecordListBlock({
   titleHeadingLevels,
   defaultTitleHeadingLevel = 'h2',
   contentLinks = 'default',
+  contentTabExtraFields = [],
+  layoutDefault,
+  layoutIncludeBlank,
 }) {
-  if (!toolbox || !widget_name || !model || !adminSearchPath) {
+  if (toolbox !== false && !toolbox) {
     throw new Error('defineAppRecordListBlock requires toolbox, widget_name, model, and adminSearchPath');
+  }
+  if (!widget_name || !model || !adminSearchPath) {
+    throw new Error('defineAppRecordListBlock requires widget_name, model, and adminSearchPath');
   }
 
   const fields = (itemFields || defaultRecordItemFields(model, adminSearchPath)).map((field) => {
@@ -89,13 +124,15 @@ export default function defineAppRecordListBlock({
     return field;
   });
 
+  const toolboxConfig = toolbox === false ? { title: '', icon: '' } : toolbox;
+
   return defineBlock({
-    toolbox,
+    toolbox: toolboxConfig,
     sanitize,
     widgetConfig: {
       widget_name,
       widget_model: model,
-      icon: toolbox.icon,
+      icon: toolbox === false ? '' : toolbox.icon,
       tabs: [
         presets.recordListItemsTab({
           model,
@@ -107,10 +144,17 @@ export default function defineAppRecordListBlock({
           allowLiveQuery,
           allowSnapshot,
         }),
-        recordListContentTab({ titleHeadingLevels, defaultTitleHeadingLevel, contentLinks }),
-        presets.recordListSettingsTab({
+        recordListContentTab({
+          titleHeadingLevels,
+          defaultTitleHeadingLevel,
+          contentLinks,
+          contentTabExtraFields,
+        }),
+        recordListSettingsTab({
           layouts,
           extras: settingsExtras,
+          layoutDefault,
+          layoutIncludeBlank,
         }),
       ],
     },

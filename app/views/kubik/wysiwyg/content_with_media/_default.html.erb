@@ -1,0 +1,55 @@
+<% title_level = (title_header_level.presence || "h2").to_s.sub(/\Ah/i, "").to_i.clamp(2, 6) %>
+<% position = media_position.presence || "left" %>
+<% presentation = presentation.presence || "plain" %>
+<% theme = theme.presence || "default" %>
+<% media_layout = local_assigns.fetch(:media_layout, "full-column") %>
+<% media_fill = local_assigns.fetch(:media_fill, media_layout == "with-body" ? "natural" : "fill") %>
+<% with_body_media = media_layout == "with-body" %>
+<% boxed = presentation == "boxed" %>
+<% wrapper_classes = [
+  "content-with-media",
+  "content-with-media--#{ERB::Util.html_escape(presentation)}",
+  "content-with-media--#{ERB::Util.html_escape(position)}",
+  "content-with-media--media-#{ERB::Util.html_escape(media_layout)}",
+  "content-with-media--media-fill-#{ERB::Util.html_escape(media_fill)}"
+] %>
+<% wrapper_classes << "content-with-media--theme-#{ERB::Util.html_escape(theme)}" if boxed %>
+<% wrapper_classes << "content-with-media--band" if legacy_band %>
+<% wrapper_classes << additional_classes if additional_classes.present? %>
+<% element_id = element_id.to_s.strip %>
+<% tag_name = boxed ? "div" : "section" %>
+<% outer_class = boxed ? "widget section" : "" %>
+<% section_class = [outer_class, wrapper_classes.join(" ")].reject(&:blank?).join(" ") %>
+<% data_attrs = wrapper_data.is_a?(Hash) ? wrapper_data.map { |k, v| " data-#{ERB::Util.html_escape(k)}=\"#{ERB::Util.html_escape(v)}\"" }.join : "" %>
+<% title_markup = title.present? ? %(<h#{title_level} class="content-with-media__title#{" content-widget__title" if boxed}">#{ERB::Util.html_escape(title)}</h#{title_level}>) : nil %>
+<% intro_markup = intro_html.present? ? %(<div class="content-with-media__intro slickr-text-formatted-content">#{intro_html}</div>) : nil %>
+<% body_markup = body_html.present? ? %(<div class="content-with-media__text slickr-text-formatted-content#{" content-widget__body" if boxed}">#{body_html}</div>) : nil %>
+<% links_markup = links_html.present? ? %(<div class="content-with-media__links#{" content-widget__cta" if boxed}">#{links_html}</div>) : nil %>
+<% media_markup = media_html.presence %>
+<% heading_markup = title_markup.present? || intro_markup.present? ? %(<div class="content-with-media__heading">#{title_markup}#{intro_markup}</div>) : nil %>
+
+<<%= tag_name %> class="<%= section_class %>"<% if element_id.present? %> id="<%= ERB::Util.html_escape(element_id) %>"<% end %><%= data_attrs.html_safe %>>
+  <div class="content-with-media__inner<%= " content-widget" if boxed %>">
+    <% if with_body_media %>
+      <% if heading_markup.present? %>
+        <div class="content-with-media__header">
+          <%= heading_markup.html_safe %>
+        </div>
+      <% end %>
+      <div class="content-with-media__row">
+        <%= media_markup&.html_safe %>
+        <div class="content-with-media__body slickr-text-formatted-content<%= " content-widget__content" if boxed %>">
+          <%= body_markup&.html_safe %>
+          <%= links_markup&.html_safe %>
+        </div>
+      </div>
+    <% else %>
+      <%= media_markup&.html_safe %>
+      <div class="content-with-media__body slickr-text-formatted-content<%= " content-widget__content" if boxed %>">
+        <%= heading_markup&.html_safe %>
+        <%= body_markup&.html_safe %>
+        <%= links_markup&.html_safe %>
+      </div>
+    <% end %>
+  </div>
+</<%= tag_name %>>

@@ -55,13 +55,7 @@ export function standardSettingsExtras() {
         { value: 'eager', label: 'Eager (above the fold)' },
       ],
     },
-    {
-      name: 'data_attributes',
-      label: 'Data attributes',
-      type: 'key_value_repeater',
-      prefix: 'data',
-      fields: ['key', 'value'],
-    },
+    fieldPresets.dataAttributesRepeater(),
   ]
 }
 

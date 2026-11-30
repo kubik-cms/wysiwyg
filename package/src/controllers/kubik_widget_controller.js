@@ -358,6 +358,27 @@ export default class extends Controller {
     this.getNewWidget();
   }
 
+  appendDataAttributesRow(event) {
+    const tab = event.params.tab;
+    const field = event.params.field;
+    const path = `${tab}.${field}`;
+    const rows = [...(get(this.dataValue, path) || [])];
+    rows.push({});
+    this.dataValue = set({ ...this.dataValue }, path, rows);
+    this.getNewWidget();
+  }
+
+  removeDataAttributesRow(event) {
+    const tab = event.params.tab;
+    const field = event.params.field;
+    const index = Number(event.params.index);
+    const path = `${tab}.${field}`;
+    const rows = [...(get(this.dataValue, path) || [])];
+    rows.splice(index, 1);
+    this.dataValue = set({ ...this.dataValue }, path, rows);
+    this.getNewWidget();
+  }
+
   updateField(event) {
     const name = event.currentTarget.name;
     let v = event.currentTarget.value;

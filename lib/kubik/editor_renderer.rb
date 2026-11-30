@@ -13,6 +13,7 @@ module Kubik
       end
 
       def build_blocks
+        styled_text = ::WysiwygRenderer::StyledText.new
         base = {
           "listing" => ::WysiwygRenderer::Listing.new,
           "accordion" => ::WysiwygRenderer::Accordion.new,
@@ -23,6 +24,9 @@ module Kubik
           "nested_list" => ::WysiwygRenderer::NestedList.new,
           "header" => ::WysiwygRenderer::Header.new,
           "paragraph" => ::WysiwygRenderer::Text.new,
+          "intro_paragraph" => styled_text,
+          "styled_paragraph" => styled_text,
+          "content_section" => ::WysiwygRenderer::ContentSection.new,
           "divider" => ::WysiwygRenderer::Divider.new
         }
 

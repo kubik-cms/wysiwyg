@@ -6,7 +6,15 @@ module KubikWysiwyg
 
     def initialize
       @record_list_models = {}
+      @paragraph_styles = []
+      @content_with_media = {
+        render_partial: "kubik/wysiwyg/content_with_media/default",
+        appearances: %w[plain boxed_default boxed_brown boxed_purple boxed_ghost],
+        legacy_appearance_resolver: nil
+      }
     end
+
+    attr_accessor :paragraph_styles, :content_with_media
 
     def admin_path
       (@admin_path || detect_admin_path).to_s.delete_prefix("/").delete_suffix("/")

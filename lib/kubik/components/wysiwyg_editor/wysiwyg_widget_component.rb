@@ -35,7 +35,7 @@ module Kubik
                     tab_data[field[:name].to_sym] = 0
                   when 'media', 'resource'
                     tab_data[field[:name].to_sym] = nil
-                  when 'key_value_repeater'
+                  when 'key_value_repeater', 'data_attributes_repeater'
                     tab_data[field[:name].to_sym] = []
                   end
                 end

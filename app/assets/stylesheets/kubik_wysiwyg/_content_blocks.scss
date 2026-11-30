@@ -1,0 +1,52 @@
+// Editor.js admin hints for styled paragraphs and boxed content sections.
+// Project-specific typography lives in the host app; these rules focus on layout cues.
+
+.codex-editor,
+.megadraft-editor {
+  [contenteditable].kubik-styled-paragraph,
+  [contenteditable].kubik-paragraph:not(.kubik-paragraph--default) {
+    position: relative;
+    padding-top: 0.15rem;
+
+    &::before {
+      content: attr(data-kubik-style-label);
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(0, 0, 0, 0.45);
+      margin-bottom: 0.35rem;
+      pointer-events: none;
+      user-select: none;
+    }
+  }
+
+  [contenteditable].kubik-content-section__body {
+    position: relative;
+    border: 2px dashed rgba(0, 80, 140, 0.35);
+    border-radius: 6px;
+    padding: 1.85rem 1rem 0.85rem;
+    background: rgba(0, 80, 140, 0.04);
+    margin: 0.25rem 0;
+
+    &::before {
+      content: attr(data-kubik-style-label);
+      position: absolute;
+      top: 0.45rem;
+      left: 0.75rem;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(0, 80, 140, 0.7);
+      pointer-events: none;
+      user-select: none;
+    }
+  }
+
+  .kubik-content-section-block {
+    padding-top: 0.15rem;
+    padding-bottom: 0.15rem;
+  }
+}

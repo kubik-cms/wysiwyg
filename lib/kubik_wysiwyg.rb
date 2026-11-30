@@ -24,11 +24,14 @@ module KubikWysiwyg
         kubik_wysiwyg/wysiwyg_editor_controller.js
         kubik_wysiwyg/kubik_navigable_picker_controller.js
         kubik_wysiwyg/wysiwyg_links_repeater_admin.js
+        kubik_wysiwyg/wysiwyg_data_attributes_repeater_admin.js
         kubik_wysiwyg/wysiwyg_media_widget_drag_reorder.js
         kubik_wysiwyg/wysiwyg_inline_link_admin.js
         kubik_wysiwyg/wysiwyg_navigable_link_admin.js
         kubik_wysiwyg/media_management_fields.js
         kubik_wysiwyg/record_listing_block.js
+        kubik_wysiwyg/content_with_media_block.js
+        kubik_wysiwyg/content_with_media_nested_wysiwyg.js
       ]
       config.autoload_paths << root.join("app/inputs")
 
@@ -93,6 +96,7 @@ module KubikWysiwyg
           "kubik_wysiwyg/wysiwyg_editor_controller" => false,
           "kubik_wysiwyg/kubik_navigable_picker_controller" => false,
           "kubik_wysiwyg/wysiwyg_links_repeater_admin" => false,
+          "kubik_wysiwyg/wysiwyg_data_attributes_repeater_admin" => false,
           "kubik_wysiwyg/wysiwyg_media_widget_drag_reorder" => false,
           "kubik_wysiwyg/wysiwyg_inline_link_admin" => false,
           "kubik_wysiwyg/wysiwyg_navigable_link_admin" => false,

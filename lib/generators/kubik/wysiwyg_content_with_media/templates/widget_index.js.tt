@@ -1,0 +1,16 @@
+import defineContentWithMediaBlock from 'kubik_wysiwyg/content_with_media_block';
+
+const appearanceOptions = [
+  { value: 'plain', label: 'Plain (no box)' },
+  { value: 'boxed_default', label: 'Boxed — default' },
+];
+
+const mediaStyleOptions = [
+  { value: 'default', label: 'Default' },
+];
+
+export default defineContentWithMediaBlock({
+  appearances: appearanceOptions,
+  mediaStyleOptions,
+  contentLinks: { maxItems: 4 },
+});

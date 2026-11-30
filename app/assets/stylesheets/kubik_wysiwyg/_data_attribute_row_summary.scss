@@ -1,0 +1,40 @@
+// Collapsed data-attribute repeater row: brand badge + <> glyph (inverted vs link rows).
+.kubik-wysiwyg-data-attribute-row-summary {
+  --kubik-data-attribute-row-summary-badge-size: 1.5rem;
+  --kubik-data-attribute-row-summary-icon-size: 1rem;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.kubik-wysiwyg-data-attribute-row-summary-icon-container {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: var(--kubik-data-attribute-row-summary-badge-size);
+  height: var(--kubik-data-attribute-row-summary-badge-size);
+  border-radius: 50%;
+  background-color: var(--kubik-interface-color-brand-400, #0076ff);
+}
+
+.kubik-wysiwyg-data-attribute-row-summary__icon {
+  display: block;
+  width: var(--kubik-data-attribute-row-summary-icon-size);
+  height: var(--kubik-data-attribute-row-summary-icon-size);
+  color: #fff;
+}
+
+.kubik-wysiwyg-repeated-item__compact .kubik-wysiwyg-data-attribute-row-summary {
+  --kubik-data-attribute-row-summary-badge-size: 1.25rem;
+  --kubik-data-attribute-row-summary-icon-size: 0.75rem;
+}
+
+.kubik-wysiwyg-data-attribute-row-summary__text {
+  min-width: 0;
+  font-weight: var(--kubik-repeater-summary-font-weight, 400);
+}

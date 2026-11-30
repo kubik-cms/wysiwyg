@@ -9,8 +9,8 @@ import Header from "@editorjs/header";
 import NestedList from "@editorjs/nested-list";
 import Underline from "@editorjs/underline";
 import Embed from "@editorjs/embed";
-import Paragraph from "@editorjs/paragraph";
 import Quote from "@editorjs/quote";
+import Paragraph from "@editorjs/paragraph";
 var commonjsGlobal = typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : {};
 function getAugmentedNamespace(n) {
   if (n.__esModule)
@@ -10667,39 +10667,6 @@ class KubikWidgetController extends Controller {
     this.dataValue = set_1({ ...this.dataValue }, path, links);
     this.getNewWidget();
   }
-  setNavigableLinkUiExpanded(tab, field, expanded) {
-    const tabData = Object.assign({}, this.dataValue[tab] || {});
-    const ui = Object.assign({}, tabData._ui || {});
-    ui[field] = Object.assign({}, ui[field] || {}, { expanded });
-    tabData._ui = ui;
-    this.dataValue = Object.assign({}, this.dataValue, { [tab]: tabData });
-  }
-  navigableLinkToggle(event) {
-    const { tab, expanded } = event.detail;
-    const field = event.currentTarget.dataset.kubikNavigableLinkFieldValue;
-    if (!tab || !field)
-      return;
-    this.setNavigableLinkUiExpanded(tab, field, expanded);
-  }
-  appendNavigableLink(event) {
-    const tab = event.params.tab;
-    const field = event.params.field;
-    if (!tab || !field)
-      return;
-    this.setNavigableLinkUiExpanded(tab, field, true);
-    this.getNewWidget();
-  }
-  clearNavigableLink(event) {
-    const tab = event.params.tab;
-    const field = event.params.field;
-    if (!tab || !field)
-      return;
-    const tabData = Object.assign({}, this.dataValue[tab] || {});
-    tabData[field] = {};
-    this.dataValue = Object.assign({}, this.dataValue, { [tab]: tabData });
-    this.setNavigableLinkUiExpanded(tab, field, false);
-    this.getNewWidget();
-  }
   linksRepeaterMaxItems(tab, fieldName) {
     var _a, _b, _c, _d, _e;
     const tabs = ((_b = (_a = this.setupValue) == null ? void 0 : _a.config) == null ? void 0 : _b.tabs) || [];
@@ -10717,6 +10684,25 @@ class KubikWidgetController extends Controller {
     const links = [...get_1(this.dataValue, path) || []];
     links.splice(index2, 1);
     this.dataValue = set_1({ ...this.dataValue }, path, links);
+    this.getNewWidget();
+  }
+  appendDataAttributesRow(event) {
+    const tab = event.params.tab;
+    const field = event.params.field;
+    const path = `${tab}.${field}`;
+    const rows = [...get_1(this.dataValue, path) || []];
+    rows.push({});
+    this.dataValue = set_1({ ...this.dataValue }, path, rows);
+    this.getNewWidget();
+  }
+  removeDataAttributesRow(event) {
+    const tab = event.params.tab;
+    const field = event.params.field;
+    const index2 = Number(event.params.index);
+    const path = `${tab}.${field}`;
+    const rows = [...get_1(this.dataValue, path) || []];
+    rows.splice(index2, 1);
+    this.dataValue = set_1({ ...this.dataValue }, path, rows);
     this.getNewWidget();
   }
   updateField(event) {
@@ -11456,13 +11442,19 @@ function linkFieldsForHost({ section, preferNavigable = "auto" } = {}) {
   }
   return simpleLinkFields({ section });
 }
-function dataAttributesRepeater({ section } = {}) {
+function dataAttributesRepeater({
+  name = "data_attributes",
+  label = "Data attributes",
+  prefix = "data",
+  hint,
+  section
+} = {}) {
   const field = {
-    name: "data_attributes",
-    label: "Data attributes",
-    type: "key_value_repeater",
-    prefix: "data",
-    fields: ["key", "value"]
+    name,
+    label,
+    type: "data_attributes_repeater",
+    prefix,
+    hint: hint || "HTML data-* attributes on the widget wrapper. Enter the name without the data- prefix."
   };
   if (section)
     field.section = section;
@@ -11734,13 +11726,7 @@ function standardSettingsExtras() {
         { value: "eager", label: "Eager (above the fold)" }
       ]
     },
-    {
-      name: "data_attributes",
-      label: "Data attributes",
-      type: "key_value_repeater",
-      prefix: "data",
-      fields: ["key", "value"]
-    }
+    dataAttributesRepeater()
   ];
 }
 function thumbAndFieldsSections() {
@@ -12299,14 +12285,162 @@ class KubikLinkTool {
     return false;
   }
 }
+const STYLED_PARAGRAPH_ICON = '<svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 -960 960 960" width="20"><path d="M200-120v-760h560v760H200Zm60-60h440v-640H260v640Zm79.769-180H400v-80h-60.231v80Zm120 0h140v-80H459.769v80Zm-120-140H400v-80h-60.231v80Zm120 0h140v-80H459.769v80Z"/></svg>';
+const CONTENT_SECTION_ICON = '<svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 -960 960 960" width="20"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm120-120h320v-80H320v80Zm0-160h320v-80H320v80Z"/></svg>';
+const PARAGRAPH_STYLE_DEFAULT_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M6 7H18M6 12H18M6 17H14"/></svg>';
+const PARAGRAPH_STYLE_INTRO_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M6 8H18M6 13H18M6 18H12"/></svg>';
+const PARAGRAPH_STYLE_SCRIPT_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M8 7C8 7 9.5 5 12 5C15.5 5 17 7.5 17 10C17 15 12 17 12 17"/><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M9 17H15"/></svg>';
+function paragraphStyleSettingIcon(style) {
+  if (!style)
+    return PARAGRAPH_STYLE_DEFAULT_ICON;
+  if (style.editorIcon)
+    return style.editorIcon;
+  switch (String(style.key || "").toLowerCase()) {
+    case "intro":
+      return PARAGRAPH_STYLE_INTRO_ICON;
+    case "script":
+    case "handwriting":
+      return PARAGRAPH_STYLE_SCRIPT_ICON;
+    default:
+      return PARAGRAPH_STYLE_DEFAULT_ICON;
+  }
+}
+function classesForStyle(style) {
+  const classes = /* @__PURE__ */ new Set();
+  if (!style)
+    return classes;
+  String(style.cssClass || "").split(/\s+/).filter(Boolean).forEach((c) => classes.add(c));
+  Array.isArray(style.aliases) && style.aliases.forEach((a) => classes.add(a));
+  return classes;
+}
+function allPublicClasses(styles) {
+  return styles.flatMap((s) => [...classesForStyle(s)]);
+}
+function resolveStyleFromData(styles, data) {
+  if (!(styles == null ? void 0 : styles.length) || !data)
+    return null;
+  const fromKey = data.style;
+  if (fromKey) {
+    const match = styles.find((s) => s.key === fromKey);
+    if (match)
+      return match;
+  }
+  const fromClass = data.class;
+  if (fromClass) {
+    const tokens = String(fromClass).split(/\s+/).filter(Boolean);
+    return styles.find((s) => {
+      const styleClasses = classesForStyle(s);
+      return tokens.some((t) => styleClasses.has(t));
+    });
+  }
+  return null;
+}
+function styleLabel(style) {
+  if (!style)
+    return "";
+  return style.editorLabel || style.label || style.key || "";
+}
+function applyStyleEditorHints(element, style, { fallbackLabel = "" } = {}) {
+  if (!(element == null ? void 0 : element.classList))
+    return;
+  const label = styleLabel(style) || fallbackLabel;
+  if (label) {
+    element.dataset.kubikStyleLabel = label;
+  } else {
+    delete element.dataset.kubikStyleLabel;
+  }
+}
+function clearParagraphStyleClasses(element, styles) {
+  if (!(element == null ? void 0 : element.classList))
+    return;
+  element.classList.remove(...allPublicClasses(styles));
+  Array.from(element.classList).filter((c) => c.startsWith("kubik-paragraph--")).forEach((c) => element.classList.remove(c));
+}
+function modifierFromKey(key) {
+  return String(key || "default").replace(/[^a-z0-9_-]+/gi, "-").toLowerCase() || "default";
+}
+function createKubikParagraphClass({ styles = [] } = {}) {
+  if (!styles.length)
+    return Paragraph;
+  return class KubikParagraph extends Paragraph {
+    constructor({ data, config, api, readOnly }) {
+      super({ data, config, api, readOnly });
+      this.styles = (config == null ? void 0 : config.styles) || styles;
+      this.selectedStyle = resolveStyleFromData(this.styles, data);
+    }
+    render() {
+      const holder = super.render();
+      this.applyStyleClasses(holder);
+      return holder;
+    }
+    applyStyleClasses(element) {
+      if (!(element == null ? void 0 : element.classList))
+        return;
+      element.classList.add("kubik-paragraph");
+      clearParagraphStyleClasses(element, this.styles);
+      const style = this.selectedStyle;
+      if (!style) {
+        element.classList.add("kubik-paragraph--default");
+        applyStyleEditorHints(element, null);
+        return;
+      }
+      const modifier = modifierFromKey(style.key);
+      element.classList.add(`kubik-paragraph--${modifier}`);
+      String(style.cssClass || "").split(/\s+/).filter(Boolean).forEach((c) => element.classList.add(c));
+      applyStyleEditorHints(element, style);
+    }
+    selectParagraphStyle(style) {
+      var _a;
+      this.selectedStyle = style;
+      const blockIndex = this.api.blocks.getCurrentBlockIndex();
+      const block = this.api.blocks.getBlockByIndex(blockIndex);
+      const content = (_a = block == null ? void 0 : block.holder) == null ? void 0 : _a.querySelector("[contenteditable]");
+      if (content)
+        this.applyStyleClasses(content);
+    }
+    renderSettings() {
+      const options = [
+        { style: null, label: "Default" },
+        ...this.styles.map((style) => ({
+          style,
+          label: styleLabel(style) || style.key
+        }))
+      ];
+      return options.map(({ style, label }) => {
+        var _a;
+        return {
+          icon: paragraphStyleSettingIcon(style),
+          label,
+          closeOnActivate: true,
+          isActive: style ? ((_a = this.selectedStyle) == null ? void 0 : _a.key) === style.key : !this.selectedStyle,
+          onActivate: () => this.selectParagraphStyle(style)
+        };
+      });
+    }
+    save(element) {
+      const saved = super.save(element);
+      if (!this.selectedStyle) {
+        return { text: saved.text };
+      }
+      return {
+        text: saved.text,
+        class: this.selectedStyle.cssClass,
+        style: this.selectedStyle.key
+      };
+    }
+  };
+}
 function buildBaseEditorTools({
   widgetInlineToolbar = WIDGET_INLINE_TOOLBAR,
-  richInlineToolbar = DEFAULT_INLINE_TOOLBAR
+  richInlineToolbar = DEFAULT_INLINE_TOOLBAR,
+  paragraphStyles = []
 } = {}) {
+  const ParagraphTool = createKubikParagraphClass({ styles: paragraphStyles });
   return {
     paragraph: {
-      class: Paragraph,
-      inlineToolbar: widgetInlineToolbar
+      class: ParagraphTool,
+      inlineToolbar: widgetInlineToolbar,
+      config: paragraphStyles.length ? { styles: paragraphStyles } : {}
     },
     kubikLink: {
       class: KubikLinkTool
@@ -12345,6 +12479,173 @@ function buildBaseEditorTools({
       }
     },
     underline: Underline
+  };
+}
+function modifierFromClass(cssClass) {
+  return String(cssClass || "default").replace(/^\.+/, "").replace(/[^a-z0-9_-]+/gi, "-").replace(/^-+|-+$/g, "").toLowerCase() || "default";
+}
+function applyStyledParagraphClasses(element, style) {
+  if (!(element == null ? void 0 : element.classList))
+    return;
+  const cssClass = style.cssClass;
+  const adminModifier = style.adminModifier || modifierFromClass(cssClass);
+  element.classList.add("kubik-styled-paragraph");
+  element.classList.add(`kubik-styled-paragraph--${adminModifier}`);
+  if (cssClass) {
+    String(cssClass).split(/\s+/).filter(Boolean).forEach((c) => element.classList.add(c));
+  }
+  applyStyleEditorHints(element, style, { fallbackLabel: style.title });
+}
+function defineStyledParagraphTool(style = {}) {
+  const { title = "Styled text", icon = STYLED_PARAGRAPH_ICON, cssClass } = style;
+  if (!cssClass) {
+    throw new Error("defineStyledParagraphTool requires cssClass");
+  }
+  const toolStyle = { ...style, title };
+  return class StyledParagraphTool extends Paragraph {
+    static get toolbox() {
+      return { title, icon };
+    }
+    static get isReadOnlySupported() {
+      return true;
+    }
+    constructor(opts) {
+      super(opts);
+      this.toolStyle = toolStyle;
+    }
+    render() {
+      const holder = super.render();
+      applyStyledParagraphClasses(holder, this.toolStyle);
+      return holder;
+    }
+    save(element) {
+      const saved = super.save(element);
+      return {
+        ...saved,
+        class: cssClass,
+        style: style.key || modifierFromClass(cssClass)
+      };
+    }
+  };
+}
+function buildStyledParagraphToolEntries(styles, { inlineToolbar } = {}) {
+  if (!Array.isArray(styles))
+    return {};
+  return styles.reduce((entries, style) => {
+    const type = style == null ? void 0 : style.type;
+    if (!type || !(style == null ? void 0 : style.cssClass))
+      return entries;
+    const Tool = defineStyledParagraphTool(style);
+    entries[type] = {
+      class: Tool,
+      inlineToolbar
+    };
+    return entries;
+  }, {});
+}
+function findVariant(variants, data, defaultVariant) {
+  const key = (data == null ? void 0 : data.variant) || defaultVariant;
+  return variants.find((v) => v.key === key) || variants[0];
+}
+function applyContentSectionClasses(element, variant, { variants = [] } = {}) {
+  if (!(element == null ? void 0 : element.classList) || !variant)
+    return;
+  const stripPrefix = (prefix) => Array.from(element.classList).filter((c) => c.startsWith(prefix)).forEach((c) => element.classList.remove(c));
+  const publicClasses = variants.flatMap(
+    (v) => String(v.cssClass || "").split(/\s+/).filter(Boolean)
+  );
+  publicClasses.forEach((c) => element.classList.remove(c));
+  element.classList.add("kubik-content-section", "kubik-content-section__body");
+  stripPrefix("kubik-content-section--");
+  stripPrefix("kubik-content-section-variant-");
+  element.classList.add(`kubik-content-section--${variant.key}`);
+  element.classList.add(`kubik-content-section-variant-${variant.key}`);
+  if (variant.cssClass) {
+    variant.cssClass.split(/\s+/).filter(Boolean).forEach((c) => element.classList.add(c));
+  }
+  applyStyleEditorHints(element, { label: variant.boxLabel || variant.label, key: variant.key }, {
+    fallbackLabel: "Content box"
+  });
+}
+function defineContentSectionTool({
+  title = "Content box",
+  icon = CONTENT_SECTION_ICON,
+  variants = [{ key: "default", label: "Default", cssClass: "content-section" }],
+  defaultVariant = "default"
+} = {}) {
+  if (!variants.length) {
+    throw new Error("defineContentSectionTool requires at least one variant");
+  }
+  return class ContentSectionTool extends Paragraph {
+    static get toolbox() {
+      return { title, icon };
+    }
+    static get isReadOnlySupported() {
+      return true;
+    }
+    constructor({ data, config, api, readOnly }) {
+      super({ data, config, api, readOnly });
+      this.variants = (config == null ? void 0 : config.variants) || variants;
+      this.defaultVariant = (config == null ? void 0 : config.defaultVariant) || defaultVariant;
+      this.variant = findVariant(this.variants, data, this.defaultVariant);
+    }
+    render() {
+      var _a, _b;
+      const holder = super.render();
+      applyContentSectionClasses(holder, this.variant, { variants: this.variants });
+      const block = (_a = holder == null ? void 0 : holder.closest) == null ? void 0 : _a.call(holder, ".ce-block");
+      (_b = block == null ? void 0 : block.classList) == null ? void 0 : _b.add("kubik-content-section-block");
+      return holder;
+    }
+    renderSettings() {
+      const wrapper = document.createElement("div");
+      wrapper.classList.add("kubik-content-section-settings");
+      this.variants.forEach((variant) => {
+        var _a;
+        const button = document.createElement("div");
+        button.classList.add(this.api.styles.settingsButton);
+        button.textContent = variant.label || variant.key;
+        if (((_a = this.variant) == null ? void 0 : _a.key) === variant.key) {
+          button.classList.add(this.api.styles.settingsButtonActive);
+        }
+        button.addEventListener("click", () => {
+          var _a2;
+          this.variant = variant;
+          const blockIndex = this.api.blocks.getCurrentBlockIndex();
+          const block = this.api.blocks.getBlockByIndex(blockIndex);
+          const content = (_a2 = block == null ? void 0 : block.holder) == null ? void 0 : _a2.querySelector(".kubik-content-section__body");
+          if (content)
+            applyContentSectionClasses(content, variant, { variants: this.variants });
+          wrapper.querySelectorAll(`.${this.api.styles.settingsButton}`).forEach((el) => {
+            el.classList.remove(this.api.styles.settingsButtonActive);
+          });
+          button.classList.add(this.api.styles.settingsButtonActive);
+        });
+        wrapper.appendChild(button);
+      });
+      return wrapper;
+    }
+    save(element) {
+      const saved = super.save(element);
+      return {
+        text: saved.text,
+        variant: this.variant.key,
+        class: this.variant.cssClass
+      };
+    }
+  };
+}
+function buildContentSectionToolEntry(options = {}, { inlineToolbar } = {}) {
+  const Tool = defineContentSectionTool(options);
+  return {
+    content_section: {
+      class: Tool,
+      inlineToolbar,
+      config: {
+        variants: options.variants,
+        defaultVariant: options.defaultVariant
+      }
+    }
   };
 }
 const RECORD_LIST_FRAME_SELECTOR = "turbo-frame.kubik-wysiwyg-component.kubik-wysiwyg-record-list";
@@ -12824,9 +13125,19 @@ var index = {
   WIDGET_INLINE_TOOLBAR,
   ensureEditorJsInlineIcons,
   buildBaseEditorTools,
+  defineStyledParagraphTool,
+  buildStyledParagraphToolEntries,
+  defineContentSectionTool,
+  buildContentSectionToolEntry,
+  createKubikParagraphClass,
+  STYLED_PARAGRAPH_ICON,
+  CONTENT_SECTION_ICON,
+  resolveStyleFromData,
+  styleLabel,
+  applyStyleEditorHints,
   applyRecordListWidgetAdminEnhancements,
   applyKubikWysiwygWidgetLoading,
   installMediaTypeChangeRefresh,
   fieldPresets
 };
-export { DEFAULT_INLINE_TOOLBAR, KubikAutocompleteController, KubikKeyValueRepeaterController, KubikLinkTool, KubikRepeaterController, KubikWidgetController, PluginFactory, WIDGET_INLINE_TOOLBAR, applyKubikWysiwygWidgetLoading, applyRecordListWidgetAdminEnhancements, buildBaseEditorTools, index as default, defineBlock, defineRecordListBlock, defineResourceReferenceBlock, ensureEditorJsInlineIcons, fieldPresets, installMediaTypeChangeRefresh, presets };
+export { CONTENT_SECTION_ICON, DEFAULT_INLINE_TOOLBAR, KubikAutocompleteController, KubikKeyValueRepeaterController, KubikLinkTool, KubikRepeaterController, KubikWidgetController, PluginFactory, STYLED_PARAGRAPH_ICON, WIDGET_INLINE_TOOLBAR, applyKubikWysiwygWidgetLoading, applyRecordListWidgetAdminEnhancements, applyStyleEditorHints, buildBaseEditorTools, buildContentSectionToolEntry, buildStyledParagraphToolEntries, createKubikParagraphClass, index as default, defineBlock, defineContentSectionTool, defineRecordListBlock, defineResourceReferenceBlock, defineStyledParagraphTool, ensureEditorJsInlineIcons, fieldPresets, installMediaTypeChangeRefresh, presets, resolveStyleFromData, styleLabel };

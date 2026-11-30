@@ -1,0 +1,8 @@
+# frozen_string_literal: true
+
+KubikWysiwyg.configure do |config|
+  config.content_with_media = {
+    # render_partial: "layouts/partials/widgets/content_with_media_widget",
+    appearances: %w[plain boxed_default]
+  }
+end

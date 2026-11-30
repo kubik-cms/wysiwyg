@@ -1,0 +1,7 @@
+# Content with media widget
+
+1. Run `bin/rails g kubik:wysiwyg_content_with_media` (already done if you are reading this in a generated tree).
+2. Register the tool in `wysiwyg_tools.js` (`content_with_media` key).
+3. Configure `KubikWysiwyg.configure { |c| c.content_with_media = … }` for appearances and optional `legacy_appearance_resolver`.
+4. Add host SCSS for `.content-with-media` (BEM base lives in your theme).
+5. Smoke-test admin block save and public render.

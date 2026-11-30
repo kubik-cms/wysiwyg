@@ -2,7 +2,9 @@
   <div class='kubik--item-static-content'>
     <% if @item.present? %>
       <div class='kubik--item-static-content--thumb'>
-        <% if @item[:thumb].present? %>
+        <% if @item[:thumb_icon].present? %>
+          <%= content_tag :span, @item[:thumb_icon], class: 'material-symbols-outlined material-icon', aria: { hidden: true } %>
+        <% elsif @item[:thumb].present? %>
           <%= image_tag @item[:thumb], alt: '' %>
         <% else %>
           This content has been removed or the thumb is not available.

@@ -11,6 +11,24 @@ import { DEFAULT_INLINE_TOOLBAR, WIDGET_INLINE_TOOLBAR } from "./editor/inline_t
 import { ensureEditorJsInlineIcons } from "./editor/editor_icons"
 import { buildBaseEditorTools } from "./editor/base_editor_tools"
 import KubikLinkTool from "./editor/kubik_link_tool"
+import {
+  defineStyledParagraphTool,
+  buildStyledParagraphToolEntries,
+} from "./editor/styled_paragraph_tool"
+import {
+  defineContentSectionTool,
+  buildContentSectionToolEntry,
+} from "./editor/content_section_tool"
+import { createKubikParagraphClass } from "./editor/kubik_paragraph"
+import {
+  STYLED_PARAGRAPH_ICON,
+  CONTENT_SECTION_ICON,
+} from "./editor/content_block_icons"
+import {
+  resolveStyleFromData,
+  styleLabel,
+  applyStyleEditorHints,
+} from "./editor/paragraph_style_registry"
 import { applyRecordListWidgetAdminEnhancements } from "./admin/record_list_widget_admin"
 import applyKubikWysiwygWidgetLoading from "./admin/widget_loading"
 import installMediaTypeChangeRefresh from "./admin/media_type_field_refresh"
@@ -31,6 +49,16 @@ export default {
   WIDGET_INLINE_TOOLBAR,
   ensureEditorJsInlineIcons,
   buildBaseEditorTools,
+  defineStyledParagraphTool,
+  buildStyledParagraphToolEntries,
+  defineContentSectionTool,
+  buildContentSectionToolEntry,
+  createKubikParagraphClass,
+  STYLED_PARAGRAPH_ICON,
+  CONTENT_SECTION_ICON,
+  resolveStyleFromData,
+  styleLabel,
+  applyStyleEditorHints,
   applyRecordListWidgetAdminEnhancements,
   applyKubikWysiwygWidgetLoading,
   installMediaTypeChangeRefresh,
@@ -52,6 +80,16 @@ export {
   WIDGET_INLINE_TOOLBAR,
   ensureEditorJsInlineIcons,
   buildBaseEditorTools,
+  defineStyledParagraphTool,
+  buildStyledParagraphToolEntries,
+  defineContentSectionTool,
+  buildContentSectionToolEntry,
+  createKubikParagraphClass,
+  STYLED_PARAGRAPH_ICON,
+  CONTENT_SECTION_ICON,
+  resolveStyleFromData,
+  styleLabel,
+  applyStyleEditorHints,
   applyRecordListWidgetAdminEnhancements,
   applyKubikWysiwygWidgetLoading,
   installMediaTypeChangeRefresh,

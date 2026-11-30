@@ -5,7 +5,7 @@ const LINKS_CONTAINER_SELECTOR = `${LINKS_REPEATER_SELECTOR} > .kubik-wysiwyg-ta
 const DRAG_HANDLE_SELECTOR =
   '.kubik-wysiwyg-repeated-item-header .kubik-wysiwyg-component--items-action--more'
 const DROP_PLACEHOLDER_CLASS = 'kubik-wysiwyg-repeated-item-drop-placeholder'
-const ROW_SELECTOR = `${LINKS_REPEATER_SELECTOR} .kubik-wysiwyg-repeated-item[data-kubik-links-repeater-field-value]`
+const LINKS_ROW_SELECTOR = `${LINKS_REPEATER_SELECTOR} .kubik-wysiwyg-repeated-item[data-kubik-links-repeater-field-value]`
 
 function stimulusApplication() {
   return window.KubikInterfaceStimulus
@@ -73,7 +73,7 @@ function syncLinksRepeaterExpandedFromDom(dataValue, root) {
   if (!root) return dataValue
 
   let next = dataValue
-  root.querySelectorAll(ROW_SELECTOR).forEach((element) => {
+  root.querySelectorAll(LINKS_ROW_SELECTOR).forEach((element) => {
     const tab = element.dataset.kubikRepeaterTabValue
     const field = element.dataset.kubikLinksRepeaterFieldValue
     const index = Number(element.dataset.kubikRepeaterIndexValue)
@@ -176,7 +176,7 @@ function syncLinksRepeaterRowHeader(row) {
 }
 
 function bindLinksRepeaterHeaderSync(frame) {
-  frame.querySelectorAll(ROW_SELECTOR).forEach((row) => {
+  frame.querySelectorAll(LINKS_ROW_SELECTOR).forEach((row) => {
     if (row.dataset.linksRepeaterHeaderBound === 'true') return
     row.dataset.linksRepeaterHeaderBound = 'true'
 

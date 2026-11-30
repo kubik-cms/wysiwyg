@@ -177,13 +177,21 @@ export function linkFieldsForHost({ section, preferNavigable = 'auto' } = {}) {
   return simpleLinkFields({ section })
 }
 
-export function dataAttributesRepeater({ section } = {}) {
+export function dataAttributesRepeater({
+  name = 'data_attributes',
+  label = 'Data attributes',
+  prefix = 'data',
+  hint,
+  section,
+} = {}) {
   const field = {
-    name: 'data_attributes',
-    label: 'Data attributes',
-    type: 'key_value_repeater',
-    prefix: 'data',
-    fields: ['key', 'value'],
+    name,
+    label,
+    type: 'data_attributes_repeater',
+    prefix,
+    hint:
+      hint ||
+      'HTML data-* attributes on the widget wrapper. Enter the name without the data- prefix.',
   }
   if (section) field.section = section
   return field
