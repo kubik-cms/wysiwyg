@@ -5,6 +5,7 @@ import deepKeys from 'deep-keys';
 import sanitizeHtml from 'sanitize-html';
 
 import { Controller } from "@hotwired/stimulus";
+import { galleryMetadataPlainText } from '../gallery_metadata_plain_text';
 
 function getMetaValue(name) {
   const element = document.head.querySelector(`meta[name="${name}"]`);
@@ -58,8 +59,9 @@ function applyMediaMetadataFromGallery(data, resourceIdPath, payload) {
 
   let result = data;
   mappings.forEach(([field, value]) => {
-    if (value == null || String(value).trim() === '') return;
-    result = set(result, `${itemPath}.${field}`, String(value).trim());
+    const text = galleryMetadataPlainText(value);
+    if (text == null) return;
+    result = set(result, `${itemPath}.${field}`, text);
   });
   return result;
 }
@@ -110,9 +112,10 @@ function applyRepeaterMediaMetadata(dataValue, fieldName, payload) {
 
   let next = dataValue;
   mappings.forEach(([field, value]) => {
-    if (value == null || String(value).trim() === '') return;
+    const text = galleryMetadataPlainText(value);
+    if (text == null) return;
     const fullName = `${parsed.tab}[repeated_items][${parsed.index}].${field}`;
-    next = applyRepeaterFieldValue(next, fullName, String(value).trim()) || next;
+    next = applyRepeaterFieldValue(next, fullName, text) || next;
   });
   return next;
 }

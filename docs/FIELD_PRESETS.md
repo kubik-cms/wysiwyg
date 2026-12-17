@@ -11,6 +11,20 @@ Host apps and generators should compose widget tabs from **`Wysiwyg.presets`** (
 | `mediaTypeField` / `mediaTypeSelectField({ types })` | Image / video / document selector |
 | `mediaTabFields({ mode: 'full' \| 'content_with_media' })` | Image + video fields (CWM omits poster URL; uses image picker) |
 
+### Gallery metadata on widget tabs
+
+When an editor picks an image from **kubik_media_library**, `KubikWidgetController` copies upload `additional_info` into sibling tab fields when present:
+
+| Gallery `additional_info` key | Widget field |
+|-------------------------------|--------------|
+| `alt_text` | `alt_text` |
+| `img_title` (or `caption`) | `caption` |
+| `img_credit` (or `credit`) | `credit` |
+
+Gallery stores those values as plain strings or **Editor.js JSON** (mini WYSIWYG in the media admin). The package normalises them to plain text before copy; **empty** gallery metadata is not copied (widget fields stay blank).
+
+Host helpers such as `kubik_wysiwyg/media_management_fields.js` (`mediaManagementFields`, `mediaItemMetadataFields`) align CTA / content-with-media tabs with the Media widget item shape; no extra host JS is required for copy behaviour.
+
 ## Typography / listing items
 
 | Helper | Purpose |

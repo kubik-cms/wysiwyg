@@ -43,6 +43,8 @@ bin/rails g kubik:wysiwyg_block PromoBanner \
 
 **You still implement:** tab fields in JS, real rendering (component/partial), site SCSS if needed.
 
+**Media tabs:** `presets.imageResourceField` / `mediaTabFields` use the shared gallery picker; alt, caption, and credit copy from upload metadata when present ([FIELD_PRESETS.md](./FIELD_PRESETS.md#gallery-metadata-on-widget-tabs)).
+
 ---
 
 ## `kubik:wysiwyg_record_list`

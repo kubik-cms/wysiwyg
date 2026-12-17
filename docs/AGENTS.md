@@ -13,6 +13,8 @@ Use this when adding or changing Kubik CMS WYSIWYG blocks in a host Rails app.
 
 After gem or npm changes: `cd /path/to/wysiwyg/package && yarn build`, then host `bin/kubik-gems sync --link-js`.
 
+Gallery image pickers copy upload `additional_info` into widget `alt_text` / `caption` / `credit` when non-empty (`KubikWidgetController`, `gallery_metadata_plain_text.js`). Storage format is defined by **kubik_media_library**; copy logic lives in this gem only.
+
 ## Generators (host app)
 
 | Command | Use when |

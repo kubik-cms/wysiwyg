@@ -1,5 +1,19 @@
 ## [Unreleased]
 
+## [0.2.12] - 2026-12-16
+
+### Fixed
+
+- Widget media picker: copying gallery `additional_info` into tab fields (`alt_text`, caption, credit) now extracts plain text from Editor.js payloads (as stored on **kubik_media_library** uploads) and skips empty values, so empty gallery metadata no longer pastes raw JSON into CTA / content-with-media / media-widget fields.
+
+### Package
+
+- Bump `@kubik-cms/wysiwyg` to **0.1.31** (`gallery_metadata_plain_text.js`, `KubikWidgetController`). Run `cd package && npm run build`, then `bin/kubik-gems sync --link-js` in host apps.
+
+### Ruby gem
+
+- Bump **kubik_wysiwyg** to **0.2.12** (Ruby-only hosts: `bundle update kubik_wysiwyg`; admin JS comes from the npm bundle above).
+
 ## [0.2.11] - 2026-11-30
 
 ### Added

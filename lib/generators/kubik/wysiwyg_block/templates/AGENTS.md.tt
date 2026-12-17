@@ -13,7 +13,7 @@ Site-owned WYSIWYG widget scaffold. Shared editor behaviour is in **kubik_wysiwy
 
 ## Customisation checklist
 
-1. **Tabs & fields** — edit widget JS: `presets.contentTab`, `presets.settingsTab`, repeaters, media fields.
+1. **Tabs & fields** — edit widget JS: `presets.contentTab`, `presets.settingsTab`, repeaters, media fields. Gallery image pickers copy alt / caption / credit from upload metadata when set (see gem `docs/FIELD_PRESETS.md`).
 2. **Toolbox** — title/icon in widget JS (`toolbox.title`, SVG `icon`).
 3. **Renderer** — replace stub in `wysiwyg_renderer/<%= file_name %>.rb` with ViewComponent or partial; always `Kubik::Wysiwyg::BlockData.strip_ui`.
 4. **Registration** — merge snippets into `wysiwyg_tools.js` and host `Kubik::EditorRenderer#blocks` prepend.

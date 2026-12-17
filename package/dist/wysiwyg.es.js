@@ -10368,6 +10368,72 @@ sanitizeHtml.simpleTransform = function(newTagName, newAttribs, merge) {
   };
 };
 var sanitizeHtml$1 = sanitizeHtml_1;
+function stripTags(html) {
+  if (html == null || html === "")
+    return "";
+  if (typeof document !== "undefined") {
+    const div = document.createElement("div");
+    div.innerHTML = String(html);
+    return (div.textContent || "").replace(/\s+/g, " ").trim();
+  }
+  return String(html).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+}
+function blockPlainText(block) {
+  if (!block || typeof block !== "object")
+    return "";
+  const data = block.data;
+  if (!data || typeof data !== "object")
+    return "";
+  if (data.text != null && String(data.text).trim() !== "") {
+    return stripTags(data.text);
+  }
+  if (Array.isArray(data.items)) {
+    return data.items.map((item) => stripTags(item)).join(" ").replace(/\s+/g, " ").trim();
+  }
+  if (data.content != null && String(data.content).trim() !== "") {
+    return stripTags(data.content);
+  }
+  return "";
+}
+function editorPayload(value) {
+  if (value == null || value === "")
+    return false;
+  if (typeof value === "object") {
+    return Array.isArray(value.blocks) || Object.prototype.hasOwnProperty.call(value, "entityMap");
+  }
+  const stripped = String(value).trimStart();
+  if (!stripped.startsWith("{") && !stripped.startsWith("["))
+    return false;
+  try {
+    const parsed = JSON.parse(stripped);
+    return typeof parsed === "object" && parsed && (Array.isArray(parsed.blocks) || Object.prototype.hasOwnProperty.call(parsed, "entityMap"));
+  } catch {
+    return false;
+  }
+}
+function extractFromPayload(value) {
+  let parsed = value;
+  if (typeof value === "string") {
+    try {
+      parsed = JSON.parse(value);
+    } catch {
+      return null;
+    }
+  }
+  if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.blocks))
+    return null;
+  const text = parsed.blocks.map(blockPlainText).join(" ").replace(/\s+/g, " ").trim();
+  return text || null;
+}
+function galleryMetadataPlainText(value) {
+  if (value == null)
+    return null;
+  if (editorPayload(value)) {
+    return extractFromPayload(value);
+  }
+  const text = String(value).trim();
+  return text === "" ? null : text;
+}
 function getMetaValue(name) {
   const element = document.head.querySelector(`meta[name="${name}"]`);
   return element.getAttribute("content");
@@ -10419,9 +10485,10 @@ function applyMediaMetadataFromGallery(data, resourceIdPath, payload) {
   ];
   let result2 = data;
   mappings.forEach(([field, value]) => {
-    if (value == null || String(value).trim() === "")
+    const text = galleryMetadataPlainText(value);
+    if (text == null)
       return;
-    result2 = set_1(result2, `${itemPath}.${field}`, String(value).trim());
+    result2 = set_1(result2, `${itemPath}.${field}`, text);
   });
   return result2;
 }
@@ -10468,10 +10535,11 @@ function applyRepeaterMediaMetadata(dataValue, fieldName, payload) {
   ];
   let next = dataValue;
   mappings.forEach(([field, value]) => {
-    if (value == null || String(value).trim() === "")
+    const text = galleryMetadataPlainText(value);
+    if (text == null)
       return;
     const fullName = `${parsed.tab}[repeated_items][${parsed.index}].${field}`;
-    next = applyRepeaterFieldValue(next, fullName, String(value).trim()) || next;
+    next = applyRepeaterFieldValue(next, fullName, text) || next;
   });
   return next;
 }

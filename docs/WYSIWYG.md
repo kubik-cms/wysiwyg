@@ -93,6 +93,14 @@ export default defineBlock({
 
 Repeated tabs: set `repeated: true` and `repeater_settings: { add_label, summary }`.
 
+### Media library picker → tab metadata
+
+`type: 'resource'` image fields (`imageResourceField`, `mediaTabFields`) open the Kubik media gallery. On select, `KubikWidgetController#receiveModalReturn` sets the upload id and, when the upload has caption / credit / alt in `additional_info`, copies them into the enclosing tab or repeater item (`alt_text`, `caption`, `credit`).
+
+**kubik_media_library** stores those gallery fields as plain text or Editor.js JSON. The npm package (`gallery_metadata_plain_text.js`) extracts display text the same way as `KubikMediaLibrary::WysiwygPlainText` on the server. If the gallery value is empty, nothing is written—editors do not get raw JSON in plain text inputs.
+
+Applies to single-media tabs (content-with-media, CTA media tab, and similar) and to repeater rows that pick an image.
+
 ## Host app setup
 
 1. **Gem** in `Gemfile`: `gem 'kubik_wysiwyg', github: 'kubik-cms/wysiwyg'`
