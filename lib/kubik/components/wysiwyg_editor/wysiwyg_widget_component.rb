@@ -5,7 +5,12 @@ module Kubik
         @config = config.deep_symbolize_keys
         @widget_id = config[:widget_id]
         @tabs = @config[:config][:tabs]
+        widget_name = @config.dig(:config, :widget_name).to_s
         incoming = data.present? ? data.deep_symbolize_keys : {}
+        if incoming.present?
+          incoming = Kubik::Wysiwyg::WidgetData.normalize_for_admin(widget_name, incoming)
+          incoming = Kubik::Wysiwyg::WidgetData.prepare(incoming)
+        end
         @data = apply_record_list_defaults(deep_merge_defaults(widget_default_data, incoming))
         @icon = @config.dig(:config, :icon).presence || @config[:icon]
       end

@@ -33,10 +33,10 @@ module Kubik
       end
 
       def apply_filter(resource_class, relation, query)
-        return relation.reorder(id: :desc) if query.blank?
-
         if resource_class.respond_to?(:wysiwyg_autocomplete_filter)
           resource_class.wysiwyg_autocomplete_filter(relation, query)
+        elsif query.blank?
+          relation.reorder(id: :desc)
         else
           relation
         end

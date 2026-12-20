@@ -6,6 +6,7 @@ module KubikWysiwyg
 
     def initialize
       @record_list_models = {}
+      @widget_admin_data_normalizers = {}
       @paragraph_styles = []
       @content_with_media = {
         render_partial: "kubik/wysiwyg/content_with_media/default",
@@ -15,6 +16,14 @@ module KubikWysiwyg
     end
 
     attr_accessor :paragraph_styles, :content_with_media
+    attr_reader :widget_admin_data_normalizers
+
+    def register_widget_admin_data_normalizer(widget_name, normalizer = nil, &block)
+      callable = block || normalizer
+      raise ArgumentError, "normalizer must respond to #call" unless callable.respond_to?(:call)
+
+      @widget_admin_data_normalizers[widget_name.to_s] = callable
+    end
 
     def admin_path
       (@admin_path || detect_admin_path).to_s.delete_prefix("/").delete_suffix("/")

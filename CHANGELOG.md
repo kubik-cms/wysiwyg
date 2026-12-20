@@ -1,5 +1,20 @@
 ## [Unreleased]
 
+## [0.2.15] - 2026-12-20
+
+### Added
+
+- `Kubik::Wysiwyg::WidgetData` — legacy widget tab/repeater/link/resource normalization for Kubik admin; wired into `WysiwygWidgetComponent` and `Common::Repeater`.
+- `KubikWysiwyg.config.register_widget_admin_data_normalizer` for host-specific widget prep.
+
+### Fixed
+
+- `Kubik::WysiwygAutocomplete.apply_filter` always uses `wysiwyg_autocomplete_filter` when defined (including blank `q`), so media-library document pickers list recent files without typing.
+
+### Ruby gem
+
+- Bump **kubik_wysiwyg** to **0.2.15**.
+
 ## [0.2.14] - 2026-12-20
 
 ### Added
