@@ -1,30 +1,10 @@
 import Wysiwyg from '@kubik-cms/wysiwyg';
 import mediaManagementFields from 'kubik_wysiwyg/media_management_fields';
 
-const { defineBlock, presets } = Wysiwyg;
+const { defineBlock, presets, contentTabWysiwygSanitize, contentWysiwygField } = Wysiwyg;
 
 const DEFAULT_ICON =
   '<svg xmlns="http://www.w3.org/2000/svg" height="48" viewBox="0 -960 960 960" width="48"><path d="M120-160v-60h720v60H120Zm0-580v-60h720v60H120Zm60 409q-24 0-42-18t-18-42v-178q0-24 18-42t42-18h600q24 0 42 18t18 42v178q0 24-18 42t-42 18H180Zm0-60h600v-178H180v178Zm0-178v178-178Z"/></svg>';
-
-const contentWysiwygSanitize = {
-  br: true,
-  p: true,
-  ul: true,
-  ol: true,
-  li: true,
-  b: true,
-  strong: true,
-  i: true,
-  em: true,
-  u: true,
-  a: {
-    href: true,
-    target: true,
-    rel: true,
-    'data-kubik-nav': true,
-    'data-kubik-link-style': true,
-  },
-};
 
 const DEFAULT_APPEARANCES = [
   { value: 'plain', label: 'Plain (no box)' },
@@ -105,12 +85,7 @@ export default function defineContentWithMediaBlock({
 
   return defineBlock({
     toolbox: { title: toolbox.title, icon },
-    sanitize: {
-      content: {
-        intro: contentWysiwygSanitize,
-        body: contentWysiwygSanitize,
-      },
-    },
+    sanitize: contentTabWysiwygSanitize('intro', 'body'),
     widgetConfig: {
       widget_name: 'content_with_media',
       icon,
@@ -120,13 +95,8 @@ export default function defineContentWithMediaBlock({
           label: 'Content',
           fields: [
             ...presets.titleWithHeadingLevel({ titleName: 'title', levelName: 'title_header_level' }),
-            { name: 'intro', label: 'Intro', type: 'wysiwyg', hint: 'Bold, italic, underline, links, and lists.' },
-            {
-              name: 'body',
-              label: 'Body',
-              type: 'wysiwyg',
-              hint: 'Bold, italic, underline, links, and lists. Press Enter for a new paragraph.',
-            },
+            contentWysiwygField({ name: 'intro', label: 'Intro' }),
+            contentWysiwygField({ name: 'body', label: 'Body' }),
             linkRepeater,
           ],
         },

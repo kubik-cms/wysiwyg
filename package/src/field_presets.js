@@ -3,6 +3,13 @@
  * Compose with presets.contentTab / manualItemsTab / defineBlock.
  */
 
+export {
+  widgetContentWysiwygSanitize,
+  contentTabWysiwygSanitize,
+  contentWysiwygField,
+  DEFAULT_CONTENT_WYSIWYG_HINT,
+} from './widget_content_wysiwyg_sanitize'
+
 export const DEFAULT_HEADING_LEVEL_OPTIONS = [
   { value: 'h2', label: 'H2' },
   { value: 'h3', label: 'H3' },

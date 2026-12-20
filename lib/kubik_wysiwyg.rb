@@ -32,6 +32,10 @@ module KubikWysiwyg
         kubik_wysiwyg/record_listing_block.js
         kubik_wysiwyg/content_with_media_block.js
         kubik_wysiwyg/content_with_media_nested_wysiwyg.js
+        kubik_wysiwyg/widget_content_wysiwyg_sanitize.js
+        kubik_wysiwyg/wysiwyg_rich_text_paragraph_admin.js
+        kubik_wysiwyg/wysiwyg_widget_save_admin.js
+        kubik_wysiwyg/wysiwyg_links_repeater_collapsed_on_load.js
       ]
       config.autoload_paths << root.join("app/inputs")
 
@@ -102,6 +106,10 @@ module KubikWysiwyg
           "kubik_wysiwyg/wysiwyg_navigable_link_admin" => false,
           "kubik_wysiwyg/media_management_fields" => false,
           "kubik_wysiwyg/record_listing_block" => false,
+          "kubik_wysiwyg/widget_content_wysiwyg_sanitize" => false,
+          "kubik_wysiwyg/wysiwyg_rich_text_paragraph_admin" => false,
+          "kubik_wysiwyg/wysiwyg_widget_save_admin" => false,
+          "kubik_wysiwyg/wysiwyg_links_repeater_collapsed_on_load" => false,
         }.each do |name, preload|
           path = "#{name}.js"
           next unless root.join("app/assets/javascripts", path).exist?

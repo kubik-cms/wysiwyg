@@ -99,8 +99,9 @@ module Kubik
         @rows.size < limit
       end
 
-      def row_expanded?(row)
-        row.to_h.with_indifferent_access.dig(:_ui, :expanded) == true
+      # Expanded link rows are session-only; admin JS expands the last row after add/toggle.
+      def row_expanded?(_row)
+        false
       end
 
       def row_summary(row, row_index)

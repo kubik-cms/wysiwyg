@@ -336,17 +336,158 @@ function patchAutocompleteUnpublishedResults() {
   KubikAutocompleteController.__recordListUnpublishedClassPatched = true
 }
 
+function isRecordListWidgetFrame(frame) {
+  if (!(frame instanceof Element)) return false
+  if (frame.classList.contains('kubik-wysiwyg-record-list')) return true
+  if (frame.classList.contains('kubik-wysiwyg-downloads')) return true
+
+  const setupRaw = frame.getAttribute('data-kubik-widget-setup-value')
+  if (!setupRaw) return false
+
+  try {
+    const setup = JSON.parse(setupRaw)
+    return Boolean(setup.config?.widget_model)
+  } catch {
+    return false
+  }
+}
+
+function setRecordPickerRowExpanded(row, expanded) {
+  const expandedClass = row.dataset.kubikRepeaterExpandedClass || 'kubik-widget-expanded'
+  row.classList.toggle(expandedClass, expanded)
+  row.dataset.kubikRepeaterExpandedValue = expanded ? 'true' : 'false'
+
+  const app = stimulusApplication()
+  const repeater = app?.getControllerForElementAndIdentifier?.(row, 'kubik-repeater')
+  if (repeater) repeater.expandedValue = expanded
+}
+
+function rowNeedsDocumentPick(row) {
+  if (row.querySelector('.kubik-wysiwyg-repeated-item-header .kubik--item')) return false
+  if (row.querySelector('.kubik-wysiwyg-component--item-autocomplete-wrapper')) return true
+  if (row.querySelector('[data-controller~="kubik-autocomplete"]')) return true
+  return false
+}
+
+function expandRecordPickerRows(frame) {
+  if (!isRecordListWidgetFrame(frame)) return
+
+  frame.querySelectorAll('.kubik-wysiwyg-repeated-item').forEach((row) => {
+    if (!rowNeedsDocumentPick(row)) return
+    setRecordPickerRowExpanded(row, true)
+  })
+}
+
+function patchAddItemForRecordList() {
+  if (KubikWidgetController.__kubikRecordListAddItemPatched) return
+
+  const previousAddItem = KubikWidgetController.prototype.addItem
+
+  KubikWidgetController.prototype.addItem = function addItemWithExpandedRecordPicker(event) {
+    const target = event.currentTarget
+    const tab = target.dataset.targetList
+    if (!isRecordListWidgetFrame(this.element)) {
+      return previousAddItem.call(this, event)
+    }
+
+    if (typeof this.dataValue[tab] === 'undefined') {
+      this.dataValue = { ...this.dataValue, [tab]: { repeated_items: [] } }
+    }
+
+    let newItem = this.defaultRepeaterItemForTab(tab)
+    newItem = { ...newItem, _ui: { ...(newItem._ui || {}), expanded: true } }
+
+    const repeated = [...(this.dataValue[tab].repeated_items || []), newItem]
+    this.dataValue = {
+      ...this.dataValue,
+      [tab]: { ...this.dataValue[tab], repeated_items: repeated },
+    }
+    this.getNewWidget()
+  }
+
+  KubikWidgetController.__kubikRecordListAddItemPatched = true
+}
+
+function patchGetNewWidgetExpandPickers() {
+  if (KubikWidgetController.__kubikRecordListExpandAfterRenderPatched) return
+
+  const previousGetNewWidget = KubikWidgetController.prototype.getNewWidget
+
+  KubikWidgetController.prototype.getNewWidget = function getNewWidgetWithRecordPickerExpand() {
+    const frame = this.element
+    const result = previousGetNewWidget.call(this)
+
+    if (isRecordListWidgetFrame(frame)) {
+      requestAnimationFrame(() => expandRecordPickerRows(frame))
+    }
+
+    return result
+  }
+
+  KubikWidgetController.__kubikRecordListExpandAfterRenderPatched = true
+}
+
+function patchAutocompleteFocusShowsResults() {
+  if (KubikAutocompleteController.__kubikAutocompleteFocusPatched) return
+
+  const previousFocus = KubikAutocompleteController.prototype.focus
+
+  KubikAutocompleteController.prototype.focus = function focusShowsPickerResults() {
+    previousFocus.call(this)
+    if (typeof this.showForm === 'function') {
+      this.showForm()
+    }
+  }
+
+  KubikAutocompleteController.__kubikAutocompleteFocusPatched = true
+}
+
+function scanRecordListPickerFrames(scope = document) {
+  scope.querySelectorAll('turbo-frame.kubik-wysiwyg-component').forEach((frame) => {
+    if (isRecordListWidgetFrame(frame)) {
+      requestAnimationFrame(() => expandRecordPickerRows(frame))
+    }
+  })
+}
+
+function patchRecordListAutocompleteStreamRescan() {
+  if (document.__kubikRecordListAutocompleteStreamPatched) return
+  document.__kubikRecordListAutocompleteStreamPatched = true
+
+  document.addEventListener(
+    'turbo:before-stream-render',
+    (event) => {
+      const { render } = event.detail
+      if (typeof render !== 'function') return
+      event.detail.render = (streamElement) => {
+        render(streamElement)
+        requestAnimationFrame(() => scanRecordListPickerFrames())
+      }
+    },
+    { capture: true },
+  )
+}
+
 export function applyRecordListWidgetAdminEnhancements() {
   patchRecordListWidgetConnect()
   patchGetNewWidgetRebind()
   patchAutocompleteUnpublishedResults()
+  patchAddItemForRecordList()
+  patchGetNewWidgetExpandPickers()
+  patchAutocompleteFocusShowsResults()
+  patchRecordListAutocompleteStreamRescan()
   scanRecordListWidgets()
+  scanRecordListPickerFrames()
 
   document.addEventListener('turbo:frame-load', (event) => {
     const target = event.target
     if (!(target instanceof Element)) return
     scanRecordListWidgets(target)
+    scanRecordListPickerFrames(target)
   })
 
-  document.addEventListener('turbo:load', () => scanRecordListWidgets())
+  document.addEventListener('turbo:load', () => {
+    scanRecordListWidgets()
+    scanRecordListPickerFrames()
+  })
 }

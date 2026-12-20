@@ -31,8 +31,8 @@ module Kubik
         @rows.present? ? "Add another data attribute" : "Add data attribute"
       end
 
-      def row_expanded?(row)
-        row.to_h.with_indifferent_access.dig(:_ui, :expanded) == true
+      def row_expanded?(_row)
+        false
       end
 
       def row_summary(row, row_index)

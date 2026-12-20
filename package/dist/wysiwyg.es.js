@@ -2217,7 +2217,7 @@ var __assign$1 = commonjsGlobal && commonjsGlobal.__assign || function() {
 Object.defineProperty(node, "__esModule", { value: true });
 node.cloneNode = node.hasChildren = node.isDocument = node.isDirective = node.isComment = node.isText = node.isCDATA = node.isTag = node.Element = node.Document = node.CDATA = node.NodeWithChildren = node.ProcessingInstruction = node.Comment = node.Text = node.DataNode = node.Node = void 0;
 var domelementtype_1$1 = lib$3;
-var Node$5 = function() {
+var Node$6 = function() {
   function Node2() {
     this.parent = null;
     this.prev = null;
@@ -2263,7 +2263,7 @@ var Node$5 = function() {
   };
   return Node2;
 }();
-node.Node = Node$5;
+node.Node = Node$6;
 var DataNode = function(_super) {
   __extends(DataNode2, _super);
   function DataNode2(data) {
@@ -2282,7 +2282,7 @@ var DataNode = function(_super) {
     configurable: true
   });
   return DataNode2;
-}(Node$5);
+}(Node$6);
 node.DataNode = DataNode;
 var Text = function(_super) {
   __extends(Text2, _super);
@@ -2369,7 +2369,7 @@ var NodeWithChildren = function(_super) {
     configurable: true
   });
   return NodeWithChildren2;
-}(Node$5);
+}(Node$6);
 node.NodeWithChildren = NodeWithChildren;
 var CDATA = function(_super) {
   __extends(CDATA2, _super);
@@ -5315,7 +5315,7 @@ function sourceOffset(inputCSS, position) {
   }
   return offset;
 }
-class Node$4 {
+class Node$5 {
   get proxyOf() {
     return this;
   }
@@ -5599,7 +5599,7 @@ class Node$4 {
           for (let i = 0; i < value.length; i++) {
             let item = value[i];
             if (typeof item === "object" && item.toJSON) {
-              if (item.toJSON === Node$4.prototype.toJSON) {
+              if (item.toJSON === Node$5.prototype.toJSON) {
                 queue.push([item, fixedArray, i]);
               } else {
                 fixedArray[i] = item.toJSON(null, inputs);
@@ -5609,7 +5609,7 @@ class Node$4 {
             }
           }
         } else if (typeof value === "object" && value.toJSON) {
-          if (value.toJSON === Node$4.prototype.toJSON) {
+          if (value.toJSON === Node$5.prototype.toJSON) {
             queue.push([value, fixed2, name]);
           } else {
             fixed2[name] = value.toJSON(null, inputs);
@@ -5660,10 +5660,10 @@ class Node$4 {
     return result2.warn(text, data);
   }
 }
-var node_1 = Node$4;
-Node$4.default = Node$4;
-let Node$3 = node_1;
-class Comment$4 extends Node$3 {
+var node_1 = Node$5;
+Node$5.default = Node$5;
+let Node$4 = node_1;
+class Comment$4 extends Node$4 {
   constructor(defaults) {
     super(defaults);
     this.type = "comment";
@@ -5671,8 +5671,8 @@ class Comment$4 extends Node$3 {
 }
 var comment = Comment$4;
 Comment$4.default = Comment$4;
-let Node$2 = node_1;
-class Declaration$4 extends Node$2 {
+let Node$3 = node_1;
+class Declaration$4 extends Node$3 {
   get variable() {
     return this.prop.startsWith("--") || this.prop[0] === "$";
   }
@@ -5688,7 +5688,7 @@ var declaration = Declaration$4;
 Declaration$4.default = Declaration$4;
 let Comment$3 = comment;
 let Declaration$3 = declaration;
-let Node$1 = node_1;
+let Node$2 = node_1;
 let { isClean: isClean$1, my: my$2 } = symbols;
 let AtRule$4, parse$4, Root$6, Rule$4;
 function cleanSource(nodes) {
@@ -5715,7 +5715,7 @@ function markTreeDirty(node2) {
     }
   }
 }
-class Container$8 extends Node$1 {
+class Container$8 extends Node$2 {
   get first() {
     if (!this.proxyOf.nodes)
       return void 0;
@@ -5743,7 +5743,7 @@ class Container$8 extends Node$1 {
         node2.cleanRaws(keepBetween);
         continue;
       }
-      Node$1.prototype.cleanRaws.call(node2, keepBetween);
+      Node$2.prototype.cleanRaws.call(node2, keepBetween);
       if (node2.nodes) {
         for (let child of node2.nodes)
           stack.push(child);
@@ -8658,7 +8658,7 @@ let fromJSON = fromJSON_1;
 let Input = input;
 let LazyResult = lazyResult;
 let list = list_1;
-let Node = node_1;
+let Node$1 = node_1;
 let parse = parse_1;
 let Processor = processor;
 let Result = result;
@@ -8726,7 +8726,7 @@ postcss.Result = Result;
 postcss.Input = Input;
 postcss.Rule = Rule;
 postcss.Root = Root;
-postcss.Node = Node;
+postcss.Node = Node$1;
 LazyResult.registerPostcss(postcss);
 var postcss_1 = postcss;
 postcss.default = postcss;
@@ -11346,6 +11346,43 @@ function defineBlock({ toolbox, sanitize = {}, widgetConfig }) {
     }
   };
 }
+const widgetContentWysiwygSanitize = {
+  br: true,
+  p: true,
+  ul: true,
+  ol: true,
+  li: true,
+  b: true,
+  strong: true,
+  i: true,
+  em: true,
+  u: true,
+  a: {
+    href: true,
+    target: true,
+    rel: true,
+    "data-kubik-nav": true,
+    "data-kubik-link-style": true
+  }
+};
+const DEFAULT_CONTENT_WYSIWYG_HINT = "Bold, italic, underline, links, and lists. Press Enter for a new paragraph.";
+function contentWysiwygField({
+  name,
+  label,
+  hint = DEFAULT_CONTENT_WYSIWYG_HINT,
+  ...rest
+} = {}) {
+  if (!name)
+    throw new Error("contentWysiwygField requires name");
+  return { name, label, type: "wysiwyg", hint, ...rest };
+}
+function contentTabWysiwygSanitize(...fieldNames) {
+  const fields = {};
+  fieldNames.forEach((name) => {
+    fields[name] = widgetContentWysiwygSanitize;
+  });
+  return { content: fields };
+}
 const DEFAULT_HEADING_LEVEL_OPTIONS = [
   { value: "h2", label: "H2" },
   { value: "h3", label: "H3" },
@@ -11751,7 +11788,11 @@ var fieldPresets = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.definePr
   videoCaptionsScotsField,
   videoFields,
   contentWithMediaVideoFields,
-  mediaTabFields
+  mediaTabFields,
+  widgetContentWysiwygSanitize,
+  contentTabWysiwygSanitize,
+  contentWysiwygField,
+  DEFAULT_CONTENT_WYSIWYG_HINT
 }, Symbol.toStringTag, { value: "Module" }));
 function contentTab(extraFields = [], { links = "default" } = {}) {
   const linkFields = links === "none" ? [] : links === "navigable_auto" ? linkFieldsForHost() : urlLinkFields();
@@ -12718,7 +12759,7 @@ function buildContentSectionToolEntry(options = {}, { inlineToolbar } = {}) {
 }
 const RECORD_LIST_FRAME_SELECTOR = "turbo-frame.kubik-wysiwyg-component.kubik-wysiwyg-record-list";
 const ITEMS_TAB = "items";
-function stimulusApplication() {
+function stimulusApplication$1() {
   return window.KubikInterfaceStimulus;
 }
 function recordListFrames(scope = document) {
@@ -12726,7 +12767,7 @@ function recordListFrames(scope = document) {
 }
 function widgetController(frame) {
   var _a;
-  const app = stimulusApplication();
+  const app = stimulusApplication$1();
   if (!app || !((_a = frame == null ? void 0 : frame.hasAttribute) == null ? void 0 : _a.call(frame, "data-controller")))
     return null;
   return app.getControllerForElementAndIdentifier(frame, "kubik-widget");
@@ -13006,18 +13047,590 @@ function patchAutocompleteUnpublishedResults() {
   };
   KubikAutocompleteController.__recordListUnpublishedClassPatched = true;
 }
+function isRecordListWidgetFrame(frame) {
+  var _a;
+  if (!(frame instanceof Element))
+    return false;
+  if (frame.classList.contains("kubik-wysiwyg-record-list"))
+    return true;
+  if (frame.classList.contains("kubik-wysiwyg-downloads"))
+    return true;
+  const setupRaw = frame.getAttribute("data-kubik-widget-setup-value");
+  if (!setupRaw)
+    return false;
+  try {
+    const setup = JSON.parse(setupRaw);
+    return Boolean((_a = setup.config) == null ? void 0 : _a.widget_model);
+  } catch {
+    return false;
+  }
+}
+function setRecordPickerRowExpanded(row, expanded) {
+  var _a;
+  const expandedClass = row.dataset.kubikRepeaterExpandedClass || "kubik-widget-expanded";
+  row.classList.toggle(expandedClass, expanded);
+  row.dataset.kubikRepeaterExpandedValue = expanded ? "true" : "false";
+  const app = stimulusApplication$1();
+  const repeater = (_a = app == null ? void 0 : app.getControllerForElementAndIdentifier) == null ? void 0 : _a.call(app, row, "kubik-repeater");
+  if (repeater)
+    repeater.expandedValue = expanded;
+}
+function rowNeedsDocumentPick(row) {
+  if (row.querySelector(".kubik-wysiwyg-repeated-item-header .kubik--item"))
+    return false;
+  if (row.querySelector(".kubik-wysiwyg-component--item-autocomplete-wrapper"))
+    return true;
+  if (row.querySelector('[data-controller~="kubik-autocomplete"]'))
+    return true;
+  return false;
+}
+function expandRecordPickerRows(frame) {
+  if (!isRecordListWidgetFrame(frame))
+    return;
+  frame.querySelectorAll(".kubik-wysiwyg-repeated-item").forEach((row) => {
+    if (!rowNeedsDocumentPick(row))
+      return;
+    setRecordPickerRowExpanded(row, true);
+  });
+}
+function patchAddItemForRecordList() {
+  if (KubikWidgetController.__kubikRecordListAddItemPatched)
+    return;
+  const previousAddItem = KubikWidgetController.prototype.addItem;
+  KubikWidgetController.prototype.addItem = function addItemWithExpandedRecordPicker(event) {
+    const target = event.currentTarget;
+    const tab = target.dataset.targetList;
+    if (!isRecordListWidgetFrame(this.element)) {
+      return previousAddItem.call(this, event);
+    }
+    if (typeof this.dataValue[tab] === "undefined") {
+      this.dataValue = { ...this.dataValue, [tab]: { repeated_items: [] } };
+    }
+    let newItem = this.defaultRepeaterItemForTab(tab);
+    newItem = { ...newItem, _ui: { ...newItem._ui || {}, expanded: true } };
+    const repeated = [...this.dataValue[tab].repeated_items || [], newItem];
+    this.dataValue = {
+      ...this.dataValue,
+      [tab]: { ...this.dataValue[tab], repeated_items: repeated }
+    };
+    this.getNewWidget();
+  };
+  KubikWidgetController.__kubikRecordListAddItemPatched = true;
+}
+function patchGetNewWidgetExpandPickers() {
+  if (KubikWidgetController.__kubikRecordListExpandAfterRenderPatched)
+    return;
+  const previousGetNewWidget = KubikWidgetController.prototype.getNewWidget;
+  KubikWidgetController.prototype.getNewWidget = function getNewWidgetWithRecordPickerExpand() {
+    const frame = this.element;
+    const result2 = previousGetNewWidget.call(this);
+    if (isRecordListWidgetFrame(frame)) {
+      requestAnimationFrame(() => expandRecordPickerRows(frame));
+    }
+    return result2;
+  };
+  KubikWidgetController.__kubikRecordListExpandAfterRenderPatched = true;
+}
+function patchAutocompleteFocusShowsResults() {
+  if (KubikAutocompleteController.__kubikAutocompleteFocusPatched)
+    return;
+  const previousFocus = KubikAutocompleteController.prototype.focus;
+  KubikAutocompleteController.prototype.focus = function focusShowsPickerResults() {
+    previousFocus.call(this);
+    if (typeof this.showForm === "function") {
+      this.showForm();
+    }
+  };
+  KubikAutocompleteController.__kubikAutocompleteFocusPatched = true;
+}
+function scanRecordListPickerFrames(scope = document) {
+  scope.querySelectorAll("turbo-frame.kubik-wysiwyg-component").forEach((frame) => {
+    if (isRecordListWidgetFrame(frame)) {
+      requestAnimationFrame(() => expandRecordPickerRows(frame));
+    }
+  });
+}
+function patchRecordListAutocompleteStreamRescan() {
+  if (document.__kubikRecordListAutocompleteStreamPatched)
+    return;
+  document.__kubikRecordListAutocompleteStreamPatched = true;
+  document.addEventListener(
+    "turbo:before-stream-render",
+    (event) => {
+      const { render: render2 } = event.detail;
+      if (typeof render2 !== "function")
+        return;
+      event.detail.render = (streamElement) => {
+        render2(streamElement);
+        requestAnimationFrame(() => scanRecordListPickerFrames());
+      };
+    },
+    { capture: true }
+  );
+}
 function applyRecordListWidgetAdminEnhancements() {
   patchRecordListWidgetConnect();
   patchGetNewWidgetRebind();
   patchAutocompleteUnpublishedResults();
+  patchAddItemForRecordList();
+  patchGetNewWidgetExpandPickers();
+  patchAutocompleteFocusShowsResults();
+  patchRecordListAutocompleteStreamRescan();
   scanRecordListWidgets();
+  scanRecordListPickerFrames();
   document.addEventListener("turbo:frame-load", (event) => {
     const target = event.target;
     if (!(target instanceof Element))
       return;
     scanRecordListWidgets(target);
+    scanRecordListPickerFrames(target);
   });
-  document.addEventListener("turbo:load", () => scanRecordListWidgets());
+  document.addEventListener("turbo:load", () => {
+    scanRecordListWidgets();
+    scanRecordListPickerFrames();
+  });
+}
+const INLINE_TAGS = /* @__PURE__ */ new Set(["B", "STRONG", "EM", "I", "U", "A", "SPAN", "SUB", "SUP"]);
+function significantSibling(node2, direction) {
+  var _a;
+  let sibling = direction === "prev" ? node2.previousSibling : node2.nextSibling;
+  while (sibling && sibling.nodeType === Node.TEXT_NODE && !String((_a = sibling.textContent) != null ? _a : "").trim()) {
+    sibling = direction === "prev" ? sibling.previousSibling : sibling.nextSibling;
+  }
+  return sibling;
+}
+function mergeRootInlineNodes(root2) {
+  let moved = true;
+  while (moved) {
+    moved = false;
+    for (const child of [...root2.childNodes]) {
+      if (child.nodeType !== Node.ELEMENT_NODE || !INLINE_TAGS.has(child.tagName))
+        continue;
+      const prev = significantSibling(child, "prev");
+      if ((prev == null ? void 0 : prev.nodeName) === "P") {
+        prev.appendChild(child);
+        moved = true;
+        break;
+      }
+      const next = significantSibling(child, "next");
+      if ((next == null ? void 0 : next.nodeName) === "P") {
+        next.insertBefore(child, next.firstChild);
+        moved = true;
+        break;
+      }
+      const p = document.createElement("p");
+      child.replaceWith(p);
+      p.appendChild(child);
+      moved = true;
+      break;
+    }
+  }
+}
+function wrapLooseTextNodes(root2) {
+  var _a;
+  for (const node2 of [...root2.childNodes]) {
+    if (node2.nodeType !== Node.TEXT_NODE)
+      continue;
+    if (!String((_a = node2.textContent) != null ? _a : "").trim()) {
+      node2.remove();
+      continue;
+    }
+    const prev = significantSibling(node2, "prev");
+    if ((prev == null ? void 0 : prev.nodeName) === "P") {
+      prev.appendChild(document.createTextNode(node2.textContent));
+      node2.remove();
+      continue;
+    }
+    const next = significantSibling(node2, "next");
+    if ((next == null ? void 0 : next.nodeName) === "P") {
+      next.insertBefore(document.createTextNode(node2.textContent), next.firstChild);
+      node2.remove();
+      continue;
+    }
+    const p = document.createElement("p");
+    p.textContent = node2.textContent;
+    node2.replaceWith(p);
+  }
+}
+function normalizeRichTextHtml(html) {
+  const raw = String(html != null ? html : "").trim();
+  if (!raw)
+    return "";
+  const root2 = document.createElement("div");
+  root2.innerHTML = raw;
+  root2.querySelectorAll("div").forEach((div) => {
+    if (div.querySelector("p, ul, ol, blockquote, table"))
+      return;
+    const p = document.createElement("p");
+    while (div.firstChild)
+      p.appendChild(div.firstChild);
+    div.replaceWith(p);
+  });
+  mergeRootInlineNodes(root2);
+  wrapLooseTextNodes(root2);
+  return root2.innerHTML.trim();
+}
+function syncWysiwygFieldFromDom(controller, editor) {
+  var _a;
+  const name = editor.dataset.fieldName;
+  if (!name)
+    return;
+  const html = (_a = editor.innerHTML) != null ? _a : "";
+  const normalized = normalizeRichTextHtml(html);
+  if (normalized !== html) {
+    editor.innerHTML = normalized;
+  }
+  controller.dataValue = set_1({ ...controller.dataValue }, name, normalized);
+}
+function flushWysiwygFieldsFromDom(controller) {
+  if (!(controller == null ? void 0 : controller.element))
+    return;
+  controller.element.querySelectorAll('.input.input-wysiwyg[contenteditable="true"]').forEach((editor) => syncWysiwygFieldFromDom(controller, editor));
+}
+function applyKubikWysiwygRichTextParagraphFixes() {
+  if (KubikWidgetController.__kubikRichTextParagraphPatched)
+    return;
+  const originalUpdateWysiwygField = KubikWidgetController.prototype.updateWysiwygField;
+  KubikWidgetController.prototype.updateWysiwygField = function updateWysiwygFieldWithNormalization(event) {
+    var _a, _b;
+    const editor = event.currentTarget;
+    const name = (_a = editor == null ? void 0 : editor.dataset) == null ? void 0 : _a.fieldName;
+    if (name) {
+      const html = (_b = editor.innerHTML) != null ? _b : "";
+      const normalized = normalizeRichTextHtml(html);
+      if (normalized !== html) {
+        editor.innerHTML = normalized;
+      }
+      this.dataValue = set_1({ ...this.dataValue }, name, normalized);
+      return;
+    }
+    return originalUpdateWysiwygField.call(this, event);
+  };
+  const originalFlush = KubikWidgetController.prototype.flushRepeaterFieldsFromDom;
+  KubikWidgetController.prototype.flushRepeaterFieldsFromDom = function flushRepeaterAndWysiwygFromDom() {
+    originalFlush == null ? void 0 : originalFlush.call(this);
+    flushWysiwygFieldsFromDom(this);
+  };
+  KubikWidgetController.__kubikRichTextParagraphPatched = true;
+}
+const IFRAME_SRC = /src\s*=\s*['"]([^'"]+)['"]/i;
+function widgetDataElement(blockContent) {
+  var _a, _b, _c;
+  if ((_a = blockContent == null ? void 0 : blockContent.hasAttribute) == null ? void 0 : _a.call(blockContent, "data-kubik-widget-data-value"))
+    return blockContent;
+  return ((_b = blockContent == null ? void 0 : blockContent.querySelector) == null ? void 0 : _b.call(blockContent, "[data-kubik-widget-data-value]")) || ((_c = blockContent == null ? void 0 : blockContent.closest) == null ? void 0 : _c.call(blockContent, "[data-kubik-widget-data-value]"));
+}
+function extractIframeSrc(html) {
+  var _a;
+  const match = (html || "").match(IFRAME_SRC);
+  return ((_a = match == null ? void 0 : match[1]) == null ? void 0 : _a.trim()) || "";
+}
+function normalizePodcastWidgetData(data) {
+  if (!data || typeof data !== "object")
+    return data;
+  const next = { ...data };
+  const content = { ...next.content || {} };
+  const raw = (content.url || "").trim();
+  if (raw && raw.includes("<iframe")) {
+    const src = extractIframeSrc(raw);
+    if (src)
+      content.url = src;
+    if (!content.iframe)
+      content.iframe = raw;
+  }
+  next.content = content;
+  return next;
+}
+function flushWidgetFormFieldsFromDom(controller) {
+  if (!(controller == null ? void 0 : controller.element))
+    return;
+  controller.element.querySelectorAll("input[name], textarea[name], select[name]").forEach((field) => {
+    if (!field.name)
+      return;
+    controller.updateField({ currentTarget: field });
+  });
+  controller.element.querySelectorAll("input[data-kubik-name]:not([name])").forEach((field) => {
+    const name = field.dataset.kubikName;
+    if (!name)
+      return;
+    controller.updateField({ currentTarget: Object.assign(field, { name }) });
+  });
+}
+function buildWidgetSavePayload(plugin2, controller) {
+  var _a, _b, _c, _d, _e, _f;
+  const tabs = ((_a = plugin2.config) == null ? void 0 : _a.tabs) || ((_c = (_b = plugin2.constructor) == null ? void 0 : _b.widgetConfig) == null ? void 0 : _c.tabs) || [];
+  const source = controller.dataValue || {};
+  let widgetData = {};
+  tabs.forEach((tab) => {
+    var _a2;
+    const tabName = tab.name || tab["name"];
+    if (!tabName)
+      return;
+    widgetData[tabName] = (_a2 = source[tabName]) != null ? _a2 : source[tabName == null ? void 0 : tabName.toString()];
+  });
+  if (source._ui) {
+    widgetData._ui = source._ui;
+  } else if (source.expanded !== void 0) {
+    widgetData._ui = { expanded: source.expanded };
+  }
+  const widgetName = ((_d = plugin2.config) == null ? void 0 : _d.widget_name) || ((_f = (_e = plugin2.constructor) == null ? void 0 : _e.widgetConfig) == null ? void 0 : _f.widget_name);
+  if (widgetName === "podcast") {
+    widgetData = normalizePodcastWidgetData(widgetData);
+  }
+  return widgetData;
+}
+function applyKubikWysiwygWidgetSaveFixes() {
+  if (!KubikWidgetController.__kubikWidgetFormFlushPatched) {
+    const previousFlush = KubikWidgetController.prototype.flushRepeaterFieldsFromDom;
+    KubikWidgetController.prototype.flushRepeaterFieldsFromDom = function flushAllWidgetFormFieldsFromDom() {
+      previousFlush == null ? void 0 : previousFlush.call(this);
+      flushWidgetFormFieldsFromDom(this);
+    };
+    KubikWidgetController.__kubikWidgetFormFlushPatched = true;
+  }
+  if (PluginFactory.__kubikWidgetSavePatched)
+    return;
+  const previousSave = PluginFactory.prototype.save;
+  PluginFactory.prototype.save = function saveWithControllerState(blockContent) {
+    var _a;
+    const dataEl = widgetDataElement(blockContent);
+    const app = window.KubikInterfaceStimulus;
+    let controller = null;
+    if (dataEl && app) {
+      controller = app.getControllerForElementAndIdentifier(dataEl, "kubik-widget");
+      (_a = controller == null ? void 0 : controller.flushRepeaterFieldsFromDom) == null ? void 0 : _a.call(controller);
+    }
+    if (controller == null ? void 0 : controller.dataValue) {
+      return buildWidgetSavePayload(this, controller);
+    }
+    return previousSave.call(this, dataEl || blockContent);
+  };
+  PluginFactory.__kubikWidgetSavePatched = true;
+}
+const EXPANDABLE_REPEATER_SELECTOR = ".kubik-wysiwyg-links-repeater--expandable, .kubik-wysiwyg-data-attributes-repeater--expandable";
+const ROW_SELECTOR = `${EXPANDABLE_REPEATER_SELECTOR} .kubik-wysiwyg-repeated-item[data-kubik-links-repeater-field-value], ${EXPANDABLE_REPEATER_SELECTOR} .kubik-wysiwyg-repeated-item[data-kubik-data-attributes-repeater-field-value]`;
+const EXPAND_LAST_ROW_FLAG = "_kubikWysiwygExpandLastRepeaterRow";
+function stimulusApplication() {
+  return window.KubikInterfaceStimulus;
+}
+function isExpandableRepeaterRow(element) {
+  var _a, _b;
+  return Boolean(
+    ((_a = element == null ? void 0 : element.dataset) == null ? void 0 : _a.kubikLinksRepeaterFieldValue) || ((_b = element == null ? void 0 : element.dataset) == null ? void 0 : _b.kubikDataAttributesRepeaterFieldValue)
+  );
+}
+function linkRowsArray(raw) {
+  if (Array.isArray(raw))
+    return raw;
+  if (raw && typeof raw === "object" && Array.isArray(raw.repeated_items))
+    return raw.repeated_items;
+  return [];
+}
+function normalizeWidgetLinksRepeaterData(controller) {
+  var _a, _b;
+  const tabs = ((_b = (_a = controller.setupValue) == null ? void 0 : _a.config) == null ? void 0 : _b.tabs) || [];
+  if (!tabs.length || !controller.dataValue)
+    return;
+  let dataValue = controller.dataValue;
+  let changed = false;
+  tabs.forEach((tab) => {
+    (tab.fields || []).forEach((field) => {
+      if (field.type !== "links_repeater")
+        return;
+      const tabData = dataValue[tab.name];
+      if (!tabData)
+        return;
+      const fieldName = field.name;
+      const rows = linkRowsArray(tabData[fieldName]);
+      if (tabData[fieldName] === rows)
+        return;
+      dataValue = {
+        ...dataValue,
+        [tab.name]: { ...tabData, [fieldName]: rows }
+      };
+      changed = true;
+    });
+  });
+  if (changed)
+    controller.dataValue = dataValue;
+}
+function expandableRepeaterFieldNames(setupValue) {
+  var _a;
+  const tabs = ((_a = setupValue == null ? void 0 : setupValue.config) == null ? void 0 : _a.tabs) || [];
+  const fields = [];
+  tabs.forEach((tab) => {
+    (tab.fields || []).forEach((field) => {
+      if (field.type === "links_repeater" || field.type === "data_attributes_repeater") {
+        fields.push({ tab: tab.name, field: field.name });
+      }
+    });
+  });
+  return fields;
+}
+function stripLinksExpandedFromDataValue(dataValue, setupValue) {
+  if (!dataValue || typeof dataValue !== "object")
+    return dataValue;
+  let next = { ...dataValue };
+  expandableRepeaterFieldNames(setupValue).forEach(({ tab, field }) => {
+    const tabData = next[tab];
+    if (!tabData || !Array.isArray(tabData[field]))
+      return;
+    const rows = tabData[field].map((row) => {
+      if (!row || typeof row !== "object")
+        return row;
+      const nextRow = { ...row };
+      if (nextRow._ui && typeof nextRow._ui === "object") {
+        const ui = { ...nextRow._ui };
+        delete ui.expanded;
+        if (Object.keys(ui).length)
+          nextRow._ui = ui;
+        else
+          delete nextRow._ui;
+      }
+      return nextRow;
+    });
+    next = { ...next, [tab]: { ...tabData, [field]: rows } };
+  });
+  return next;
+}
+function setRowExpanded(row, expanded) {
+  const expandedClass = row.dataset.kubikRepeaterExpandedClass || "kubik-widget-expanded";
+  row.classList.toggle(expandedClass, expanded);
+  row.dataset.kubikRepeaterExpandedValue = expanded ? "true" : "false";
+  const app = stimulusApplication();
+  if (!app)
+    return;
+  const repeater = app.getControllerForElementAndIdentifier(row, "kubik-repeater");
+  if (repeater)
+    repeater.expandedValue = expanded;
+}
+function collapseAllLinkRows(frame) {
+  frame.querySelectorAll(ROW_SELECTOR).forEach((row) => {
+    if (row.dataset.kubikRepeaterExpandedValue === "true")
+      return;
+    setRowExpanded(row, false);
+  });
+}
+function applyLinksRepeaterRowState(frame) {
+  var _a;
+  if (!((_a = frame == null ? void 0 : frame.querySelector) == null ? void 0 : _a.call(frame, EXPANDABLE_REPEATER_SELECTOR)))
+    return;
+  if (frame[EXPAND_LAST_ROW_FLAG]) {
+    frame[EXPAND_LAST_ROW_FLAG] = false;
+    const rows = [...frame.querySelectorAll(ROW_SELECTOR)];
+    rows.forEach((row, index2) => setRowExpanded(row, index2 === rows.length - 1));
+    return;
+  }
+  collapseAllLinkRows(frame);
+}
+function scanLinksRepeaterFrames(scope = document) {
+  scope.querySelectorAll("turbo-frame.kubik-wysiwyg-component").forEach((frame) => {
+    requestAnimationFrame(() => applyLinksRepeaterRowState(frame));
+  });
+}
+function patchKubikRepeaterConnect() {
+  if (KubikRepeaterController.__kubikLinksRepeaterCollapsedConnect)
+    return;
+  const previousConnect = KubikRepeaterController.prototype.connect;
+  KubikRepeaterController.prototype.connect = function connectCollapsedLinksRepeaterRow() {
+    if (isExpandableRepeaterRow(this.element)) {
+      const expandedClass = this.expandedClass || "kubik-widget-expanded";
+      const expandedFromServer = this.element.dataset.kubikRepeaterExpandedValue === "true" || this.element.classList.contains(expandedClass);
+      this.expandedValue = expandedFromServer;
+      this.element.classList.toggle(expandedClass, expandedFromServer);
+      return;
+    }
+    return previousConnect.call(this);
+  };
+  KubikRepeaterController.__kubikLinksRepeaterCollapsedConnect = true;
+}
+function patchKubikWidgetGetNewWidget() {
+  if (KubikWidgetController.__kubikLinksRepeaterCollapsedGetNewWidget)
+    return;
+  const wrapped = KubikWidgetController.prototype.getNewWidget;
+  KubikWidgetController.prototype.getNewWidget = function kubikCollapsedLinksRepeaterGetNewWidget() {
+    normalizeWidgetLinksRepeaterData(this);
+    const frame = this.element;
+    const appendExpand = Boolean(frame == null ? void 0 : frame[EXPAND_LAST_ROW_FLAG]);
+    const hasLinksRepeater = typeof this.setLinksRowExpanded === "function";
+    if (hasLinksRepeater && frame && !appendExpand) {
+      frame.querySelectorAll(ROW_SELECTOR).forEach((row) => {
+        row.classList.remove("kubik-widget-expanded");
+      });
+      this.dataValue = stripLinksExpandedFromDataValue(this.dataValue, this.setupValue);
+    }
+    return wrapped.call(this);
+  };
+  KubikWidgetController.__kubikLinksRepeaterCollapsedGetNewWidget = true;
+}
+function patchAppendLinksRow() {
+  const append2 = KubikWidgetController.prototype.appendLinksRow;
+  if (!append2 || append2.__kubikAppendLinksRowPatched)
+    return;
+  const wrapped = append2;
+  function appendLinksRowExpandAfterRefresh(event) {
+    normalizeWidgetLinksRepeaterData(this);
+    this.element[EXPAND_LAST_ROW_FLAG] = true;
+    return wrapped.call(this, event);
+  }
+  appendLinksRowExpandAfterRefresh.__kubikAppendLinksRowPatched = true;
+  KubikWidgetController.prototype.appendLinksRow = appendLinksRowExpandAfterRefresh;
+}
+function patchRepeaterToggle(methodName, patchKey) {
+  const toggle = KubikWidgetController.prototype[methodName];
+  if (!toggle || toggle[patchKey])
+    return;
+  const wrapped = toggle;
+  function toggleWithoutPersistingExpand(event) {
+    const { expanded } = event.detail || {};
+    if (expanded === true)
+      return;
+    return wrapped.call(this, event);
+  }
+  toggleWithoutPersistingExpand[patchKey] = true;
+  KubikWidgetController.prototype[methodName] = toggleWithoutPersistingExpand;
+}
+function patchAppendDataAttributesRow() {
+  const append2 = KubikWidgetController.prototype.appendDataAttributesRow;
+  if (!append2 || append2.__kubikAppendDataAttributesRowPatched)
+    return;
+  const wrapped = append2;
+  function appendDataAttributesRowExpandAfterRefresh(event) {
+    this.element[EXPAND_LAST_ROW_FLAG] = true;
+    return wrapped.call(this, event);
+  }
+  appendDataAttributesRowExpandAfterRefresh.__kubikAppendDataAttributesRowPatched = true;
+  KubikWidgetController.prototype.appendDataAttributesRow = appendDataAttributesRowExpandAfterRefresh;
+}
+function applyLinksRepeaterCollapsedOnLoad() {
+  patchKubikRepeaterConnect();
+  patchKubikWidgetGetNewWidget();
+  patchAppendLinksRow();
+  patchAppendDataAttributesRow();
+  patchRepeaterToggle("linksRepeaterToggle", "__kubikLinksRepeaterTogglePatched");
+  patchRepeaterToggle("dataAttributesRepeaterToggle", "__kubikDataAttributesRepeaterTogglePatched");
+  scanLinksRepeaterFrames();
+  document.addEventListener("turbo:load", () => scanLinksRepeaterFrames());
+  document.addEventListener("turbo:frame-load", (event) => {
+    if (event.target instanceof Element)
+      scanLinksRepeaterFrames(event.target);
+  });
+  if (document.__kubikLinksRepeaterCollapsedStreamPatched)
+    return;
+  document.__kubikLinksRepeaterCollapsedStreamPatched = true;
+  document.addEventListener(
+    "turbo:before-stream-render",
+    (event) => {
+      const { render: render2 } = event.detail;
+      if (typeof render2 !== "function")
+        return;
+      event.detail.render = (streamElement) => {
+        render2(streamElement);
+        requestAnimationFrame(() => scanLinksRepeaterFrames());
+      };
+    },
+    { capture: true }
+  );
 }
 const LOADING_CLASS = "kubik-wysiwyg-component--loading";
 const LOADING_SELECTOR = ".kubik-wysiwyg-component__loading";
@@ -13204,8 +13817,23 @@ var index = {
   styleLabel,
   applyStyleEditorHints,
   applyRecordListWidgetAdminEnhancements,
+  applyKubikWysiwygRichTextParagraphFixes,
+  applyKubikWysiwygWidgetSaveFixes,
+  applyLinksRepeaterCollapsedOnLoad,
+  applyLinksRepeaterRowState,
+  normalizeWidgetLinksRepeaterData,
+  stripLinksExpandedFromDataValue,
+  flushWysiwygFieldsFromDom,
+  flushWidgetFormFieldsFromDom,
+  normalizePodcastWidgetData,
+  extractIframeSrc,
   applyKubikWysiwygWidgetLoading,
   installMediaTypeChangeRefresh,
-  fieldPresets
+  normalizeRichTextHtml,
+  fieldPresets,
+  widgetContentWysiwygSanitize,
+  contentTabWysiwygSanitize,
+  contentWysiwygField,
+  DEFAULT_CONTENT_WYSIWYG_HINT
 };
-export { CONTENT_SECTION_ICON, DEFAULT_INLINE_TOOLBAR, KubikAutocompleteController, KubikKeyValueRepeaterController, KubikLinkTool, KubikRepeaterController, KubikWidgetController, PluginFactory, STYLED_PARAGRAPH_ICON, WIDGET_INLINE_TOOLBAR, applyKubikWysiwygWidgetLoading, applyRecordListWidgetAdminEnhancements, applyStyleEditorHints, buildBaseEditorTools, buildContentSectionToolEntry, buildStyledParagraphToolEntries, createKubikParagraphClass, index as default, defineBlock, defineContentSectionTool, defineRecordListBlock, defineResourceReferenceBlock, defineStyledParagraphTool, ensureEditorJsInlineIcons, fieldPresets, installMediaTypeChangeRefresh, presets, resolveStyleFromData, styleLabel };
+export { CONTENT_SECTION_ICON, DEFAULT_CONTENT_WYSIWYG_HINT, DEFAULT_INLINE_TOOLBAR, KubikAutocompleteController, KubikKeyValueRepeaterController, KubikLinkTool, KubikRepeaterController, KubikWidgetController, PluginFactory, STYLED_PARAGRAPH_ICON, WIDGET_INLINE_TOOLBAR, applyKubikWysiwygRichTextParagraphFixes, applyKubikWysiwygWidgetLoading, applyKubikWysiwygWidgetSaveFixes, applyLinksRepeaterCollapsedOnLoad, applyLinksRepeaterRowState, applyRecordListWidgetAdminEnhancements, applyStyleEditorHints, buildBaseEditorTools, buildContentSectionToolEntry, buildStyledParagraphToolEntries, contentTabWysiwygSanitize, contentWysiwygField, createKubikParagraphClass, index as default, defineBlock, defineContentSectionTool, defineRecordListBlock, defineResourceReferenceBlock, defineStyledParagraphTool, ensureEditorJsInlineIcons, extractIframeSrc, fieldPresets, flushWidgetFormFieldsFromDom, flushWysiwygFieldsFromDom, installMediaTypeChangeRefresh, normalizePodcastWidgetData, normalizeRichTextHtml, normalizeWidgetLinksRepeaterData, presets, resolveStyleFromData, stripLinksExpandedFromDataValue, styleLabel, widgetContentWysiwygSanitize };

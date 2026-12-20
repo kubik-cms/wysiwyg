@@ -125,6 +125,9 @@ Host importmap must pin `@editorjs/*` and `editorjs-hyperlink` (see cln-booking 
 ```javascript
 import Wysiwyg from "@kubik-cms/wysiwyg"
 Wysiwyg.applyRecordListWidgetAdminEnhancements()
+Wysiwyg.applyKubikWysiwygRichTextParagraphFixes()
+Wysiwyg.applyKubikWysiwygWidgetSaveFixes()
+Wysiwyg.applyLinksRepeaterCollapsedOnLoad()
 ```
 
 Styles ship in `kubik_wysiwyg/_record_list_widget.scss` (turbo-frame class `kubik-wysiwyg-record-list`).

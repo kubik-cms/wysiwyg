@@ -30,9 +30,32 @@ import {
   applyStyleEditorHints,
 } from "./editor/paragraph_style_registry"
 import { applyRecordListWidgetAdminEnhancements } from "./admin/record_list_widget_admin"
+import {
+  applyKubikWysiwygRichTextParagraphFixes,
+  flushWysiwygFieldsFromDom,
+} from "./admin/rich_text_paragraph_admin"
+import {
+  applyKubikWysiwygWidgetSaveFixes,
+  extractIframeSrc,
+  flushWidgetFormFieldsFromDom,
+  normalizePodcastWidgetData,
+} from "./admin/widget_save_admin"
+import {
+  applyLinksRepeaterCollapsedOnLoad,
+  applyLinksRepeaterRowState,
+  normalizeWidgetLinksRepeaterData,
+  stripLinksExpandedFromDataValue,
+} from "./admin/links_repeater_collapsed_on_load"
 import applyKubikWysiwygWidgetLoading from "./admin/widget_loading"
 import installMediaTypeChangeRefresh from "./admin/media_type_field_refresh"
+import { normalizeRichTextHtml } from "./rich_text_html"
 import * as fieldPresets from "./field_presets"
+import {
+  widgetContentWysiwygSanitize,
+  contentTabWysiwygSanitize,
+  contentWysiwygField,
+  DEFAULT_CONTENT_WYSIWYG_HINT,
+} from "./widget_content_wysiwyg_sanitize"
 
 export default {
   KubikLinkTool,
@@ -60,9 +83,24 @@ export default {
   styleLabel,
   applyStyleEditorHints,
   applyRecordListWidgetAdminEnhancements,
+  applyKubikWysiwygRichTextParagraphFixes,
+  applyKubikWysiwygWidgetSaveFixes,
+  applyLinksRepeaterCollapsedOnLoad,
+  applyLinksRepeaterRowState,
+  normalizeWidgetLinksRepeaterData,
+  stripLinksExpandedFromDataValue,
+  flushWysiwygFieldsFromDom,
+  flushWidgetFormFieldsFromDom,
+  normalizePodcastWidgetData,
+  extractIframeSrc,
   applyKubikWysiwygWidgetLoading,
   installMediaTypeChangeRefresh,
+  normalizeRichTextHtml,
   fieldPresets,
+  widgetContentWysiwygSanitize,
+  contentTabWysiwygSanitize,
+  contentWysiwygField,
+  DEFAULT_CONTENT_WYSIWYG_HINT,
 }
 
 export {
@@ -91,7 +129,22 @@ export {
   styleLabel,
   applyStyleEditorHints,
   applyRecordListWidgetAdminEnhancements,
+  applyKubikWysiwygRichTextParagraphFixes,
+  applyKubikWysiwygWidgetSaveFixes,
+  applyLinksRepeaterCollapsedOnLoad,
+  applyLinksRepeaterRowState,
+  normalizeWidgetLinksRepeaterData,
+  stripLinksExpandedFromDataValue,
+  flushWysiwygFieldsFromDom,
+  flushWidgetFormFieldsFromDom,
+  normalizePodcastWidgetData,
+  extractIframeSrc,
   applyKubikWysiwygWidgetLoading,
   installMediaTypeChangeRefresh,
+  normalizeRichTextHtml,
   fieldPresets,
+  widgetContentWysiwygSanitize,
+  contentTabWysiwygSanitize,
+  contentWysiwygField,
+  DEFAULT_CONTENT_WYSIWYG_HINT,
 }

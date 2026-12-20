@@ -2,6 +2,16 @@
 
 Host apps and generators should compose widget tabs from **`Wysiwyg.presets`** (re-exported field helpers from `package/src/field_presets.js`).
 
+## Content-tab inline WYSIWYG (inside kubik widgets)
+
+| Helper | Purpose |
+|--------|---------|
+| `widgetContentWysiwygSanitize` | Editor.js `sanitize` rules for intro/body fields (lists, links, navigable attrs) |
+| `contentTabWysiwygSanitize('intro', 'body')` | `sanitize` map keyed by tab name to match saved widget JSON |
+| `contentWysiwygField({ name, label })` | Standard `type: 'wysiwyg'` field + hint |
+
+Use the same helpers for Media, Content with media, accordion item descriptions, and any custom widget with inline WYSIWYG.
+
 ## Media
 
 | Helper | Purpose |

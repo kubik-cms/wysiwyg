@@ -1,5 +1,35 @@
 ## [Unreleased]
 
+## [0.2.14] - 2026-12-20
+
+### Added
+
+- Host admin persistence (package + Sprockets): `applyKubikWysiwygRichTextParagraphFixes`, `applyKubikWysiwygWidgetSaveFixes`, `applyLinksRepeaterCollapsedOnLoad`; record-list autocomplete expand folded into `applyRecordListWidgetAdminEnhancements`.
+- `Kubik::Wysiwyg::RichTextHTML.normalize` (Ruby, pairs with `normalizeRichTextHtml` in JS).
+- Links/data-attributes repeater rows render collapsed; expansion is client-side only.
+
+### Package
+
+- Bump `@kubik-cms/wysiwyg` to **0.1.33**. Run `cd package && npm run build`, then `bin/kubik-gems sync --link-js`.
+
+### Ruby gem
+
+- Bump **kubik_wysiwyg** to **0.2.14**.
+
+## [0.2.13] - 2026-12-20
+
+### Added
+
+- Shared widget inline WYSIWYG helpers: `widgetContentWysiwygSanitize`, `contentTabWysiwygSanitize`, `contentWysiwygField` (package + `kubik_wysiwyg/widget_content_wysiwyg_sanitize.js`). Aligns Editor.js save rules with Ruby rich-text sanitization.
+
+### Package
+
+- Bump `@kubik-cms/wysiwyg` to **0.1.32**. Run `cd package && npm run build`, then `bin/kubik-gems sync --link-js` in host apps.
+
+### Ruby gem
+
+- Bump **kubik_wysiwyg** to **0.2.13**.
+
 ## [0.2.12] - 2026-12-16
 
 ### Fixed
